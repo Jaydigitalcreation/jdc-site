@@ -7,6 +7,9 @@ label{display:inline;margin:0;font-weight:inherit}
 img{vertical-align:baseline}
 a:is([class="w-inline-block"],[class="w-inline-block w--current"]){display:inline;max-width:none}
 .w-inline-block{max-width:none}
+/* announce: the first line is a prop-bound text block (a div); wf.js turns it into a span before site.js runs */
+.announce>div{position:absolute;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+@media (max-width:767px){.announce>div{width:calc(100% - 48px);text-align:center;font-size:10px;letter-spacing:.16em;line-height:1.5}}
 :root{--midnight:#121B2B; --slate:#3B4A5C; --linen:#F2EEE7; --tobacco:#8B5E3C; --steel:#9AA3AD;
   --display:"Fraunces", Georgia, serif; --body:"Manrope", system-ui, sans-serif;
   --pad: clamp(24px, 6vw, 104px);
@@ -69,7 +72,7 @@ h1, h2, h3, blockquote{text-wrap:balance}
 #entry{position:fixed;inset:0;z-index:1000;background:var(--midnight);color:var(--linen);display:grid;place-items:center;overflow:hidden}
 #dissolve{position:fixed;inset:0;width:100%;height:100%;z-index:1001;pointer-events:none}
 #entry.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s var(--silk),visibility 0s 1.2s}
-#entry .bg{position:absolute;inset:-4%;background:url(img/hero-night.jpg) center/cover;transform:scale(1.04);transition:transform 2.4s var(--ease)}
+#entry .bg{position:absolute;inset:-4%;background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) center/cover;transform:scale(1.04);transition:transform 2.4s var(--ease)}
 #entry.swiped .bg{transform:scale(1.12)}
 #entry .veil{position:absolute;inset:0;background:rgba(18,27,43,.38)}
 #entry .progress{position:absolute;left:0;top:0;height:2px;width:0;background:var(--tobacco);transition:width .4s linear}
@@ -112,7 +115,7 @@ h1, h2, h3, blockquote{text-wrap:balance}
 .pill-bag:hover{background:var(--linen);color:var(--midnight)}
 .hero{position:relative;min-height:calc(100vh - 46px);margin-top:calc(-1 * var(--navh));padding-top:var(--navh);background:var(--midnight);color:var(--linen);overflow:hidden;display:flex;flex-direction:column;perspective:1200px}
 .scene{position:absolute;inset:-4%;will-change:transform;transform-style:preserve-3d}
-.scene .bg{position:absolute;inset:0;background:url(img/hero-night.jpg) 30% center/cover;animation:drift 40s ease-in-out infinite alternate}
+.scene .bg{position:absolute;inset:0;background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) 30% center/cover;animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.1) translateX(-1.2%)}}
 #stars, #dune{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .veil{position:absolute;inset:0;background:rgba(18,27,43,.34);pointer-events:none}
@@ -298,10 +301,10 @@ details.op summary .pm{transform:rotate(135deg);background:var(--midnight);color
 .ans p{padding-top:18px;max-width:640px;opacity:.88}
 .waitlist{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden;color:var(--linen);text-align:center;transition:color 1.2s var(--ease)}
 .waitlist .night, .waitlist .day{position:absolute;inset:0}
-.waitlist .night{background:url(img/hero-night.jpg) center 70%/cover}
+.waitlist .night{background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) center 70%/cover}
 .waitlist .night::after{content:"";position:absolute;inset:0;background:rgba(18,27,43,.36)}
 .waitlist .day{opacity:0;transition:opacity 1.6s var(--ease);background:linear-gradient(180deg,#a9bccb 0%,#d6dde1 42%,#efe6d8 70%)}
-.waitlist .day::before{content:"";position:absolute;inset:0;background:url(img/hero-night.jpg) center 70%/cover;filter:brightness(1.45) contrast(1.05) saturate(.85) sepia(.35);mix-blend-mode:screen}
+.waitlist .day::before{content:"";position:absolute;inset:0;background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) center 70%/cover;filter:brightness(1.45) contrast(1.05) saturate(.85) sepia(.35);mix-blend-mode:screen}
 .waitlist .day::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 72% 8%, rgba(255,251,242,.85), rgba(255,251,242,0) 62%)}
 .waitlist.is-day .day{opacity:1}
 .waitlist.is-day{color:var(--midnight)}
@@ -454,7 +457,7 @@ body.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.reveal, .studio .img{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#stars, #sand, .pf{display:none}}
 .pg-hero{position:relative;margin-top:calc(-1 * var(--navh));padding:calc(var(--navh) + 70px) var(--pad) 120px;background:var(--midnight);color:var(--linen);overflow:hidden}
-.pg-hero .bg{position:absolute;inset:0;background:url(img/hero-night.jpg) 30% 70%/cover}
+.pg-hero .bg{position:absolute;inset:0;background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) 30% 70%/cover}
 .pg-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,27,43,.55),rgba(18,27,43,.25) 60%,rgba(18,27,43,.5))}
 .pg-hero .sky{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pg-hero>.in{position:relative;max-width:1280px;margin:0 auto}
@@ -544,7 +547,7 @@ body.menu-open{overflow:hidden}
 }
 .seal.drop{animation:sealDrop 1.25s cubic-bezier(.22,.61,.36,1) both}
 .seal .lgw{display:block;width:54%;filter:drop-shadow(0 1px 0 rgba(242,238,231,.22)) drop-shadow(0 -1px 0 rgba(40,24,12,.45))}
-.seal .lg{display:block;aspect-ratio:766/384;background:#4A2E1B;-webkit-mask:url(img/jdc-logo-linen.svg) center/contain no-repeat;mask:url(img/jdc-logo-linen.svg) center/contain no-repeat}
+.seal .lg{display:block;aspect-ratio:766/384;background:#4A2E1B;-webkit-mask:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cef98729d44365620d_jdc-logo-linen.svg) center/contain no-repeat;mask:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cef98729d44365620d_jdc-logo-linen.svg) center/contain no-repeat}
 .seal.gone{opacity:0;transform:scale(.6);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .proto{font-size:13px;opacity:.6;margin-top:16px}
 @media (prefers-reduced-motion:reduce){.pt{display:none}}

@@ -1,0 +1,52 @@
+.dial-hero{position:relative;margin-top:calc(-1 * var(--navh));padding:calc(var(--navh) + 60px) var(--pad) 0;color:var(--linen);overflow:hidden;background:linear-gradient(180deg,#121B2B 0%,#2a3a52 48%,#8a6c55 82%,#c49a78 100%);text-align:center}
+.dial-hero h1{font-size:var(--h1);line-height:1}
+.dial-hero .lead{max-width:560px;margin:32px auto 0;color:rgba(242,238,231,.9)}
+.dial{position:relative;width:min(980px,100%);margin:90px auto 0;aspect-ratio:2/1}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.dial .lbl b{display:block;font-family:var(--display);font-weight:300;font-size:26px;letter-spacing:0;text-transform:none;margin-top:4px}
+.dial .now{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);text-align:center}
+.dial .now .t{font-family:var(--display);font-weight:200;font-size:96px;line-height:1}
+.dial .now small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.stepx{display:grid;grid-template-columns:200px 1fr 1fr;gap:72px;align-items:center;max-width:1280px;margin:0 auto}
+.stepx .time{font-family:var(--display);font-weight:200;font-size:64px;line-height:1}
+.stepx .time small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.6;margin-top:12px}
+.stepx h2{font-size:clamp(40px,4vw,64px)}
+.stepx p{margin-top:22px;opacity:.85}
+.stepx ul{list-style:none;margin-top:28px;display:grid;gap:12px;font-size:16px}
+.stepx ul li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tobacco);margin-right:14px;vertical-align:middle}
+.stepx .pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.4}
+.stepx .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.morning{background:#F2F2F2}
+.noon{background:#FFFFFF}
+.dusk{background:linear-gradient(180deg,#3B4A5C,#2a3547);color:var(--linen)}
+.night{background:var(--midnight);color:var(--linen);text-align:center}
+.night .ctas{justify-content:center}
+@media (max-width:991px){.stepx{grid-template-columns:1fr 1fr}}
+@media (max-width:991px){.stepx .time{grid-column:1/-1}}
+@media (max-width:767px){.dial{margin-top:64px}}
+@media (max-width:767px){.dial .lbl{font-size:9.5px;letter-spacing:.14em}}
+@media (max-width:767px){.dial .lbl b{display:none}}
+@media (max-width:767px){.dial-hero{padding-bottom:56px}}
+@media (max-width:767px){.dial{margin-bottom:96px}}
+@media (max-width:767px){.dial .now{bottom:-92px}}
+@media (max-width:767px){.dial .now .t{font-size:52px}}
+@media (max-width:767px){.stepx{grid-template-columns:1fr;gap:34px;text-align:center}}
+@media (max-width:767px){.stepx ul{justify-items:center}}
+@media (max-width:767px){.stepx .pic{order:-1}}
+.day{background:transparent!important;color:var(--ink,#121B2B);transition:color .9s var(--ease)}
+body{transition:none}
+.dial .lbl{transition:opacity 1s var(--ease)}
+.dial .lbl.dim{opacity:.45}
+.dial .now .t{font-variant-numeric:tabular-nums}
+.mini-clock{position:fixed;left:50%;bottom:26px;z-index:45;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;background:rgba(18,27,43,.72);color:var(--linen);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.mini-clock.on{opacity:1;transform:translate(-50%,0)}
+.mini-clock svg{width:40px;height:22px}
+.mini-clock b{font-family:var(--display);font-weight:300;font-size:20px;font-variant-numeric:tabular-nums;line-height:1}
+.mini-clock span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.stepx .pic img{transition:transform 1.8s var(--ease)}
+[data-wfs="s5d43cc"]{left:14% !important;top:40% !important}
+[data-wfs="sc940a2"]{left:50% !important;top:18% !important}
+[data-wfs="s7a6694"]{left:86% !important;top:40% !important}
+[data-wfs="sad6c73"]{max-width:520px !important;margin:30px auto 0 !important;color:rgba(242,238,231,.85) !important}
+[data-wfs="s4ebab9"]{color:rgba(242,238,231,.7) !important}

@@ -20,6 +20,8 @@ var p = location.pathname.replace(/\/$/, '') || '/', b = document.body;
 var BAG = {"/bag": "1"};
 b.dataset.page = (p === '/' ? 'index' : p.slice(1)) + '.html';
 if (BAG[p]) b.dataset.bag = BAG[p];
+/* announce: the per-page first line is a prop-bound block in Webflow; site.js and site.css expect a span */
+document.querySelectorAll('.announce > div').forEach(function(d){ var s = document.createElement('span'); s.className = d.className; s.textContent = d.textContent; d.replaceWith(s); });
 /* active page in the nav (sub pages light up their parent, as in the prototype) */
 var cur = {'/edition-launch-kit': '/editions', '/template-007': '/collection', '/archive': '/collection'}[p] || p;
 document.querySelectorAll('.nav a.u').forEach(function(a){ if (a.getAttribute('href') === cur) a.classList.add('cur'); });
