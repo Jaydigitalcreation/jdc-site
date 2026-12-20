@@ -20,6 +20,11 @@ var p = location.pathname.replace(/\/$/, '') || '/', b = document.body;
 var BAG = {"/bag": "1"};
 b.dataset.page = (p === '/' ? 'index' : p.slice(1)) + '.html';
 if (BAG[p]) b.dataset.bag = BAG[p];
+/* inline carriers: Webflow cannot insert b/small/cite/i/button with inner markup intact, so they arrive as
+   <span data-wftag="b">; turn them back into the prototype's tags before site.js and the page script run */
+document.querySelectorAll('span[data-wftag]').forEach(function(sp){ var e = document.createElement(sp.getAttribute('data-wftag'));
+  for (var i = 0; i < sp.attributes.length; i++){ var a = sp.attributes[i]; if (a.name !== 'data-wftag') e.setAttribute(a.name, a.value); }
+  while (sp.firstChild) e.appendChild(sp.firstChild); sp.replaceWith(e); });
 /* announce: the per-page first line is a prop-bound block in Webflow; site.js and site.css expect a span */
 document.querySelectorAll('.announce > div').forEach(function(d){ var s = document.createElement('span'); s.className = d.className; s.textContent = d.textContent; d.replaceWith(s); });
 /* active page in the nav (sub pages light up their parent, as in the prototype) */
