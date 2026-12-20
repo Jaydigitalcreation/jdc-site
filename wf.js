@@ -1,0 +1,27 @@
+/* JDC on Webflow: what build.py used to write into every page. Loads before site.js. */
+(function(){
+var IMG = {
+"creator.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd475ccc1d5ed3c323_creator.jpg",
+"desk.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cdb6588ae5c4155a08_desk.jpg",
+"edition-kit-wide.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cde80faeaf737ab2de_edition-kit-wide.jpg",
+"edition-kit.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd48ee25fa5980f5d7_edition-kit.jpg",
+"hero-night.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg",
+"jdc-logo-linen.svg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cef98729d44365620d_jdc-logo-linen.svg",
+"ritual.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce9f08f96debec8555_ritual.jpg",
+"skincare.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce5ce82f326dd75847_skincare.jpg",
+"studio.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce1020fb84d7effd46_studio.jpg",
+"winter-afternoon.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce8efc6ecc106a6fa7_winter-afternoon.jpg",
+"winter-evening.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce48ee25fa5980f625_winter-evening.jpg",
+"winter-morning.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cee80faeaf737ab33a_winter-morning.jpg",
+"winter-night.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce9f08f96debec8592_winter-night.jpg"
+};
+window.JDCIMG = function(n){ return IMG[n] || ('img/' + n); };
+var p = location.pathname.replace(/\/$/, '') || '/', b = document.body;
+var BAG = {"/bag": "1"};
+b.dataset.page = (p === '/' ? 'index' : p.slice(1)) + '.html';
+if (BAG[p]) b.dataset.bag = BAG[p];
+/* active page in the nav (sub pages light up their parent, as in the prototype) */
+var cur = {'/edition-launch-kit': '/editions', '/template-007': '/collection', '/archive': '/collection'}[p] || p;
+document.querySelectorAll('.nav a.u').forEach(function(a){ if (a.getAttribute('href') === cur) a.classList.add('cur'); });
+document.querySelectorAll('.mm-links a').forEach(function(a){ if (a.getAttribute('href') === p) a.classList.add('cur'); });
+})();
