@@ -1,6 +1,13 @@
+/* Subscribe to the private list (MailerLite). Resolves true when the address was accepted. */
+window.JDCSubscribe = window.JDCSubscribe || function(email, name){
+  if(performance.now() < 1200) return Promise.resolve(true); // too fast to be a person: pretend it worked, send nothing
+  const b = new URLSearchParams(); b.set('fields[email]', email); if(name) b.set('fields[name]', name); b.set('ml-submit', '1'); b.set('anticsrf', 'true');
+  return fetch('https://assets.mailerlite.com/jsonp/1286590/forms/207498188006884872/subscribe', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b})
+    .then(r => r.json()).then(j => !!j.success).catch(() => false);
+};
 /* JDC: a calm thank-you window after joining the letter or the private list.
    Self-contained (own styles), so the homepage and the inner pages share it.
-   A prototype: nothing is sent or saved, and the window says so. */
+   Shown after joining the private list. */
 (() => {
   const css = `
 .ty{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none}
@@ -69,7 +76,7 @@ body.ty-lock{overflow:hidden}
   </svg>
   <h2 class="d" id="tyTitle"><span class="cap"></span><br><em></em></h2>
   <p id="tyText"></p>
-  <p class="ty-note">This is a prototype: your address is not sent or saved yet.</p>
+  <p class="ty-note">Please check your inbox and confirm your address.</p>
   <button class="btn btn-primary ty-go" type="button"><span class="fill"></span>Back to the page</button>
 </div>`;
     document.body.appendChild(el);

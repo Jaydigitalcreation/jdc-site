@@ -1,3 +1,10 @@
+/* Subscribe to the private list (MailerLite). Resolves true when the address was accepted. */
+window.JDCSubscribe = window.JDCSubscribe || function(email, name){
+  if(performance.now() < 1200) return Promise.resolve(true); // too fast to be a person: pretend it worked, send nothing
+  const b = new URLSearchParams(); b.set('fields[email]', email); if(name) b.set('fields[name]', name); b.set('ml-submit', '1'); b.set('anticsrf', 'true');
+  return fetch('https://assets.mailerlite.com/jsonp/1286590/forms/207498188006884872/subscribe', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b})
+    .then(r => r.json()).then(j => !!j.success).catch(() => false);
+};
 /* JDC V5 — shared runtime for the inner pages.
    Same motion language as the homepage (V4): Lenis, dot + ring cursor, rolling buttons,
    slow reveals, the starry hero, the sand stream in the footer and the full-screen menu. */
@@ -273,7 +280,10 @@ if(document.getElementById('pl')){ const pl = $('#pl'), card = pl.querySelector(
   form.addEventListener('submit', e => { e.preventDefault();
     if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){ em.classList.add('bad'); err.textContent = 'Please add a valid email address.'; em.focus(); return; }
     const n = $('#plName').value.trim(); const h = $('#plHello'); h.textContent = n ? n + ', ' + h.dataset.named : h.dataset.plain;
-    pl.classList.add('done'); setTimeout(() => pl.querySelector('.pl-done .btn').focus({preventScroll:true}), 300); });
+    const sb = form.querySelector('button[type=submit],button:not([type])'); if(sb) sb.disabled = true;
+    JDCSubscribe(em.value.trim(), n).then(ok => { if(sb) sb.disabled = false;
+      if(!ok){ err.textContent = 'That did not work. Please try again in a moment.'; return; }
+      pl.classList.add('done'); setTimeout(() => pl.querySelector('.pl-done .btn').focus({preventScroll:true}), 300); }); });
 }
 
 /* ---------------- The monthly letter (a prototype: nothing is sent) ---------------- */
@@ -281,8 +291,10 @@ $$('form[data-letter]').forEach(f => { const em = f.querySelector('input[type=em
   em.addEventListener('input', () => em.classList.remove('bad'));
   f.addEventListener('submit', e => { e.preventDefault();
     if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){ em.classList.add('bad'); note.classList.remove('ok'); note.textContent = 'Please add a valid email address.'; em.focus(); return; }
-    note.classList.remove('ok'); note.textContent = ''; f.reset(); em.blur();
-    if(window.JDCThanks) window.JDCThanks(f.dataset.letter || 'list'); else { note.classList.add('ok'); note.textContent = 'Thank you. This prototype does not save your address yet.'; } }); });
+    note.classList.remove('ok'); note.textContent = ''; const addr = em.value.trim(), btn = f.querySelector('button'); if(btn) btn.disabled = true;
+    JDCSubscribe(addr).then(ok => { if(btn) btn.disabled = false;
+      if(!ok){ note.textContent = 'That did not work. Please try again in a moment.'; return; }
+      f.reset(); em.blur(); if(window.JDCThanks) window.JDCThanks(f.dataset.letter || 'list'); else { note.classList.add('ok'); note.textContent = 'Thank you. Please check your inbox to confirm.'; } }); }); });
 
 document.querySelectorAll('.nav a.u').forEach(a=>a.dataset.t=a.textContent.trim());
 

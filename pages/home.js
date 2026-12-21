@@ -609,5 +609,8 @@ if(params.has('day')) wl.classList.add('is-day');
   em.addEventListener('input',()=>{ em.classList.remove('bad'); note.textContent=''; });
   f.addEventListener('submit',e=>{ e.preventDefault();
     if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){ em.classList.add('bad'); note.textContent='Please add a valid email address.'; em.focus(); return; }
-    f.reset(); em.blur(); window.JDCThanks('list'); }); }
+    const btn=f.querySelector('button'); if(btn) btn.disabled=true;
+    JDCSubscribe(em.value.trim()).then(ok=>{ if(btn) btn.disabled=false;
+      if(!ok){ note.textContent='That did not work. Please try again in a moment.'; return; }
+      f.reset(); em.blur(); window.JDCThanks('list'); }); }); }
 
