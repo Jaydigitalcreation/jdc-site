@@ -25,8 +25,8 @@ if (BAG[p]) b.dataset.bag = BAG[p];
 document.querySelectorAll('.w-form').forEach(function(w){ var f = w.querySelector('form'); if (!f) return;
   w.parentNode.insertBefore(f, w); w.remove();
   f.querySelectorAll('.w-input').forEach(function(i){ i.classList.remove('w-input'); if (!i.className) i.removeAttribute('class'); }); });
-/* forms that came in as an HtmlEmbed: take the form out of its .w-embed wrapper */
-document.querySelectorAll('.w-embed > form').forEach(function(f){ var w = f.parentNode; w.parentNode.insertBefore(f, w); w.remove(); });
+/* forms and fields come in as an HtmlEmbed: take them out of their .w-embed wrapper */
+document.querySelectorAll('.w-embed').forEach(function(w){ while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); });
 /* inline carriers: Webflow cannot insert b/small/cite/i/button with inner markup intact, so they arrive as
    <span data-wftag="b">; turn them back into the prototype's tags before site.js and the page script run */
 document.querySelectorAll('span[data-wftag]').forEach(function(sp){ var e = document.createElement(sp.getAttribute('data-wftag'));
