@@ -79,10 +79,11 @@ vault.addEventListener('touchmove', e => { lastTouch = performance.now(); const 
     cur = i; };
   const grow = from => { if(RM || !from) return; const a = from.getBoundingClientRect(), b = frame.getBoundingClientRect();
     frame.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`, borderRadius:'24px', opacity:.4},{transform:'none', borderRadius:'20px', opacity:1}], {duration:900, easing:'cubic-bezier(.65,0,.35,1)'}); };
-  const open = (i, from) => { fill(i); vw.classList.add('open'); vw.setAttribute('aria-hidden','false'); document.body.classList.add('vw-on'); if(JDC.lenis) JDC.lenis.stop(); grow(from); setTimeout(() => $('.vw-x').focus({preventScroll:true}), RM ? 0 : 500); };
+  let hideT = 0;
+  const open = (i, from) => { clearTimeout(hideT); vw.style.visibility = ''; fill(i); vw.classList.add('open'); vw.setAttribute('aria-hidden','false'); document.body.classList.add('vw-on'); if(JDC.lenis) JDC.lenis.stop(); grow(from); setTimeout(() => $('.vw-x').focus({preventScroll:true}), RM ? 0 : 500); };
   const close = () => { if(cur < 0) return; vw.classList.remove('open'); vw.setAttribute('aria-hidden','true'); document.body.classList.remove('vw-on'); if(JDC.lenis) JDC.lenis.start();
     const last = list[cur].querySelector('.ph'); if(!RM) frame.animate([{opacity:1},{opacity:0, transform:'scale(.96)'}], {duration:500, easing:'ease-in'});
-    setTimeout(() => { screen.innerHTML = ''; }, 600); cur = -1; if(opener) opener.focus({preventScroll:true}); };
+    setTimeout(() => { screen.innerHTML = ''; }, 600); hideT = setTimeout(() => { vw.style.visibility = 'hidden'; }, RM ? 0 : 650); cur = -1; if(opener) opener.focus({preventScroll:true}); };
   const step = d => { const i = (cur + d + list.length) % list.length; if(!RM) screen.animate([{opacity:0},{opacity:1}], {duration:700, easing:'ease-out'}); fill(i); };
   vps.forEach(v => v.querySelectorAll('.open,.see').forEach(b => b.addEventListener('click', e => { opener = v.querySelector('.open'); list = vps.filter(x => !x.hidden); open(list.indexOf(v), v.querySelector('.ph')); })));
   vw.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
