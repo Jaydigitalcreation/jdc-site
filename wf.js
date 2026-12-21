@@ -15,7 +15,7 @@ var IMG = {
 "winter-morning.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cee80faeaf737ab33a_winter-morning.jpg",
 "winter-night.jpg": "https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856ce9f08f96debec8592_winter-night.jpg"
 };
-window.JDCIMG = function(n){ return IMG[n] || ('img/' + n); };
+window.JDCIMG = function(n){ if (/^https?:/.test(n)) return n; return IMG[n] || ('img/' + n); };
 var p = location.pathname.replace(/\/$/, '') || '/', b = document.body;
 var BAG = {"/bag": "1"};
 b.dataset.page = (p === '/' ? 'index' : p.slice(1)) + '.html';

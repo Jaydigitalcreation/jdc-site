@@ -74,4 +74,15 @@ if(vgrid){
     var vc = q('#count'); if(vc) vc.textContent = 'Showing ' + done.length + ' of ' + done.length;
   }
 }
+
+/* journal + story: the stories feed window.CMS_ART, which journal.js uses instead of its built-in copy */
+var sEls = document.querySelectorAll('[data-cms-src="stories"] [data-cms="story"]');
+if(sEls.length){
+  var arts = [].map.call(sEls, function(el){
+    var d = el.dataset, im = el.querySelector('img'), ps = [].map.call(el.querySelectorAll('[data-cms-body] p'), function(p){ return p.innerHTML.trim(); }).filter(Boolean);
+    return {s:d.slug, k:d.topic, m:+d.min, d:d.date, img:im ? (im.currentSrc || im.src) : '', t:[d.t0, d.t1], ex:d.ex, q:d.q, body:ps, o:+d.sort};
+  });
+  arts.sort(function(a, b){ return b.o - a.o; });
+  window.CMS_ART = arts;
+}
 })();

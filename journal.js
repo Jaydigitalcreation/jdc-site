@@ -1,7 +1,7 @@
 /* JDC journal: the stories (newest first) and the card with the corner you can peel.
    Loaded by journal.html and story.html before site.js; JP.cards() runs from the page script. */
 window.JP = (() => {
-const ART = [
+const ART = (window.CMS_ART && window.CMS_ART.length) ? window.CMS_ART : [
   {s:'should-exist-once', k:'Brand', m:6, d:'4 March 2027', img:'desk.jpg', t:['Why your website','should exist once.'],
    ex:'A template that thousands of others use can never fully carry your brand. We share what we learned designing websites that belong to one owner.',
    q:'A website is often the first room a client walks into.',

@@ -7,7 +7,7 @@ let i = ART.findIndex(a => a.s === slug); if(i < 0) i = 0;
 const a = ART[i];
 document.title = a.t.join(' ').replace(/\.$/, '') + ' | JDC Journal';
 /* each story tells Google its own title, description, address and date */
-{ const SITE = 'https://jaydigitalcreation.com/', url = SITE + '/story?s=' + a.s, img = SITE + JDCIMG('') + a.img;
+{ const SITE = 'https://jaydigitalcreation.com/', url = SITE + '/story?s=' + a.s, img = (/^https?:/.test(a.img) ? a.img : SITE + JDCIMG('') + a.img);
   const set = (sel, v, at = 'content') => { const m = document.querySelector(sel); if(m) m.setAttribute(at, v); };
   set('meta[name="description"]', a.ex); set('meta[property="og:title"]', document.title); set('meta[property="og:description"]', a.ex);
   set('meta[property="og:url"]', url); set('meta[property="og:image"]', img); set('link[rel="canonical"]', url, 'href');
