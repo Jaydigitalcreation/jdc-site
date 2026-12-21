@@ -328,7 +328,7 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       if(img) gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img); return t; };
     const depth=tex(2,maps()); gl.uniform1i(U('D'),2); gl.uniform1i(U('A'),0); gl.uniform1i(U('B'),1);
-    const imgs={}, load=t=>imgs[t]||(imgs[t]=new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.src=src(t); }));
+    const imgs={}, load=t=>imgs[t]||(imgs[t]=new Promise(res=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>res(i); i.src=src(t); }));
     let texA=null, texB=null, curA=tod, curB=tod, mixv=0, fading=false, fadeStart=0;
     const put=(slot,img)=>{ const t=tex(slot,img); return t; };
     load(tod).then(img=>{ texA=put(0,img); texB=put(1,img); ORDER.forEach(load); });
