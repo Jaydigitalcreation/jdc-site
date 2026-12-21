@@ -52,6 +52,7 @@ letter.addEventListener('submit', async e => {
   if(miss.length){ note.textContent = 'Please add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; note.classList.add('warn'); (!n.value.trim() ? n : (miss[0]==='your email' ? m : q)).focus(); return; }
   note.textContent = DEFAULT_NOTE; note.classList.remove('warn');
   sending = true;
+  const sent = fetch('https://formsubmit.co/ajax/jaydigitalcreation@gmail.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({name:n.value.trim(), email:m.value.trim(), message:q.value.trim(), _replyto:m.value.trim(), _subject:'New letter from the JDC website', _template:'table', _captcha:'false'})}).then(r => r.ok).catch(() => false);
   if(innerWidth <= 1000) JDC.scrollToEl(env, -innerHeight*.35);
   cap.style.opacity = 0;
   // closed: the stamp goes on, the envelope comes closer and the note appears below it
@@ -59,7 +60,8 @@ letter.addEventListener('submit', async e => {
     envSeal.classList.remove('gone'); void envSeal.offsetWidth; envSeal.classList.add('drop'); JDC.vibrate(30);
     await wait(900); stage.classList.add('sealed');
     await wait(900);
-    cap.innerHTML = '<b>Thank you, your letter is ready.</b><p>This is a prototype, so nothing is sent yet. Once we launch, your letter reaches us straight away and we reply personally within a day.</p><div class="again"><button class="mini" type="button" id="again">Write another letter</button></div>';
+    const ok = await sent;
+    cap.innerHTML = ok ? '<b>Thank you, your letter is on its way.</b><p>We read every letter ourselves and reply personally within a day.</p><div class="again"><button class="mini" type="button" id="again">Write another letter</button></div>' : '<b>Your letter did not get through.</b><p>Please try again, or write to us at jaydigitalcreation@gmail.com.</p><div class="again"><button class="mini" type="button" id="again">Try again</button></div>';
     cap.style.opacity = 1;
     $('#again').addEventListener('click', reset);
   };
