@@ -21,7 +21,7 @@ $('#stK').textContent = a.k; $('#stT0').textContent = a.t[0]; $('#stT1').textCon
 $('#stEx').textContent = a.ex; $('#stMeta').textContent = a.d + ' | ' + a.m + ' min read';
 const ps = a.body.map(p => `<p>${p}</p>`);
 ps.splice(Math.min(2, ps.length), 0, `<blockquote>${a.q}</blockquote>`);
-$('#art').innerHTML = `<div class="ph"><img src=JDCIMG("${a.img}") alt="${a.t.join(' ')}"></div>${ps.join('')}
+$('#art').innerHTML = `<div class="ph"><img src="${JDCIMG(a.img)}" alt="${a.t.join(' ')}"></div>${ps.join('')}
   <div class="end"><a class="btn btn-ghost-dark btn-sm" href="/journal"><span class="fill"></span>Back to the journal<span class="arr"></span></a></div>`;
 const more = $('#more');
 more.innerHTML = [1,2,3].map(n => { const j = (i + n) % ART.length; return card(ART[j], j); }).join('');

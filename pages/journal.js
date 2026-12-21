@@ -5,7 +5,7 @@ const {$,$$} = JDC, {ART, url, card} = JP;
 // the most recent story first
 const a0 = ART[0], feat = $('#feat');
 feat.dataset.href = url(a0);
-feat.innerHTML = `<div class="pic peel" data-cursor="view"><div class="under"><div class="ut"><i class="sh"></i><span class="d"><span class="cap">${a0.t[0]}</span> <em>${a0.t[1]}</em></span></div></div><div class="pg2"><img src=JDCIMG("${a0.img}") alt="A moodboard on a studio desk"></div><div class="fold"></div><div class="grab" aria-hidden="true"></div></div>
+feat.innerHTML = `<div class="pic peel" data-cursor="view"><div class="under"><div class="ut"><i class="sh"></i><span class="d"><span class="cap">${a0.t[0]}</span> <em>${a0.t[1]}</em></span></div></div><div class="pg2"><img src="${JDCIMG(a0.img)}" alt="A moodboard on a studio desk"></div><div class="fold"></div><div class="grab" aria-hidden="true"></div></div>
   <div><div class="k"><b>Most recent</b> | ${a0.k} | ${a0.m} min read</div><h2 class="d"><span class="cap">${a0.t[0]}</span><br><em>${a0.t[1]}</em></h2><p>${a0.ex}</p><div class="when">${a0.d}</div>
   <a class="btn btn-ghost-dark" href="${url(a0)}"><span class="fill"></span>Read the story<span class="arr"></span></a></div>`;
 // then the topics, each with its number of stories, and the other stories

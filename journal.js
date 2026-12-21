@@ -36,7 +36,7 @@ const short = d => d.replace(/(\d+) (\w{3})\w* (\d+)/, '$1 $2 $3');
 
 /* one card: the photo is a page whose corner you can lift and pull open */
 const card = (a, i) => `<article class="post" data-a="${i}" data-k="${a.k}" data-href="${url(a)}">
-  <div class="pic peel" data-cursor="view"><div class="under"><div class="ut"><i class="sh"></i><span class="d"><span class="cap">${a.t[0]}</span> <em>${a.t[1]}</em></span></div></div><div class="pg2"><img src=JDCIMG("${a.img}") alt="${a.t.join(' ')}" loading="lazy" decoding="async"></div><div class="fold"></div><div class="grab" aria-hidden="true"></div></div>
+  <div class="pic peel" data-cursor="view"><div class="under"><div class="ut"><i class="sh"></i><span class="d"><span class="cap">${a.t[0]}</span> <em>${a.t[1]}</em></span></div></div><div class="pg2"><img src="${JDCIMG(a.img)}" alt="${a.t.join(' ')}" loading="lazy" decoding="async"></div><div class="fold"></div><div class="grab" aria-hidden="true"></div></div>
   <div class="meta2"><span>${a.k} | ${short(a.d)}</span><span>${a.m} min</span></div><h3>${a.t.join(' ')}</h3><p>${a.ex}</p>
   <a class="btn btn-ghost-dark btn-sm" href="${url(a)}"><span class="fill"></span>Read the story<span class="arr"></span></a></article>`;
 
