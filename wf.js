@@ -20,6 +20,11 @@ var p = location.pathname.replace(/\/$/, '') || '/', b = document.body;
 var BAG = {"/bag": "1"};
 b.dataset.page = (p === '/' ? 'index' : p.slice(1)) + '.html';
 if (BAG[p]) b.dataset.bag = BAG[p];
+/* forms: Webflow wraps each form in .w-form (with its own success/fail blocks) and posts it itself.
+   The prototype's forms are handled by site.js and thanks.js, so put the form back where it was. */
+document.querySelectorAll('.w-form').forEach(function(w){ var f = w.querySelector('form'); if (!f) return;
+  w.parentNode.insertBefore(f, w); w.remove();
+  f.querySelectorAll('.w-input').forEach(function(i){ i.classList.remove('w-input'); if (!i.className) i.removeAttribute('class'); }); });
 /* inline carriers: Webflow cannot insert b/small/cite/i/button with inner markup intact, so they arrive as
    <span data-wftag="b">; turn them back into the prototype's tags before site.js and the page script run */
 document.querySelectorAll('span[data-wftag]').forEach(function(sp){ var e = document.createElement(sp.getAttribute('data-wftag'));

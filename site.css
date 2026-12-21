@@ -7,6 +7,7 @@ label{display:inline;margin:0;font-weight:inherit}
 img{vertical-align:baseline}
 a:is([class="w-inline-block"],[class="w-inline-block w--current"]){display:inline;max-width:none}
 .w-inline-block{max-width:none}
+.w-form{margin:0}.w-input{margin-bottom:0}
 /* announce: the first line is a prop-bound text block (a div); wf.js turns it into a span before site.js runs */
 .announce>div{position:absolute;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
 @media (max-width:767px){.announce>div{width:calc(100% - 48px);text-align:center;font-size:10px;letter-spacing:.16em;line-height:1.5}}
