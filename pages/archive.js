@@ -55,7 +55,7 @@ vault.addEventListener('touchmove', e => { lastTouch = performance.now(); const 
       vps.forEach(v => { const k = keep(v); v.classList.remove('leaving'); if(!k){ v.hidden = true; return; }
         if(v.hidden){ v.hidden = false; if(!RM){ v.classList.add('leaving'); requestAnimationFrame(() => requestAnimationFrame(() => v.classList.remove('leaving'))); } }
         const pl = v.querySelector('.plate'); if(!pl.classList.contains('go') && !pl.classList.contains('still')){ pl.classList.add('still'); v.querySelector('.bignum').classList.add('still'); } });
-      count.textContent = `Showing ${vps.filter(v => !v.hidden).length} of ${vps.length}`;
+      if(count) count.textContent = `Showing ${vps.filter(v => !v.hidden).length} of ${vps.length}`;
     }, RM ? 0 : 700);
   }));
 }

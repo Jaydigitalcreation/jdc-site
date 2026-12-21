@@ -60,7 +60,5 @@ canvas.migrate{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
 @media (max-width:767px){.tile .row{text-align:left}}
 [data-wfs="s7b0bec"]{padding-top:64px !important}
 [data-wfs="sc451fd"]{position:relative !important}
-[data-wfs="s85c2c0"]{object-position:70% center !important}
-[data-wfs="s9e8936"]{object-position:30% center !important}
 [data-wfs="s06d653"]{margin-bottom:96px !important}
 [data-wfs="s4ebab9"]{color:rgba(242,238,231,.7) !important}
