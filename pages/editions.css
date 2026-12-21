@@ -39,6 +39,10 @@
 .how3 .n{font-family:var(--display);font-weight:200;font-size:72px;line-height:1;color:#c49a78}
 .how3 h3{font-family:var(--display);font-weight:300;font-size:28px;margin-top:22px}
 .how3 p{margin-top:12px;font-size:16px;color:rgba(242,238,231,.78)}
+.ed-more{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:44px;padding:0 8px}
+.ed-more p{color:var(--slate,#3B4A5C)}
+@media (max-width:767px){.ed-more{flex-direction:column;text-align:center;gap:20px}}
+@media (max-width:767px){.ed-more .btn{justify-content:center}}
 @media (max-width:991px){.ed{grid-template-columns:170px 1fr}}
 @media (max-width:991px){.ed .vis{grid-column:1/-1}}
 @media (max-width:991px){.deck{width:150px}}
