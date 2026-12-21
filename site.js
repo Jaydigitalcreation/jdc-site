@@ -1,7 +1,7 @@
 /* JDC V5 — shared runtime for the inner pages.
    Same motion language as the homepage (V4): Lenis, dot + ring cursor, rolling buttons,
    slow reveals, the starry hero, the sand stream in the footer and the full-screen menu. */
-{
+if(!document.getElementById('entry')){
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer:fine)').matches;
 const touchy = matchMedia('(pointer:coarse)').matches;
