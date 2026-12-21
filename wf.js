@@ -27,6 +27,8 @@ document.querySelectorAll('.w-form').forEach(function(w){ var f = w.querySelecto
   f.querySelectorAll('.w-input').forEach(function(i){ i.classList.remove('w-input'); if (!i.className) i.removeAttribute('class'); }); });
 /* forms and fields come in as an HtmlEmbed: take them out of their .w-embed wrapper */
 document.querySelectorAll('.w-embed').forEach(function(w){ while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); });
+/* inline styles: Webflow keeps them as [data-wfs] rules (with !important); put the prototype's own inline style back */
+document.querySelectorAll('[data-wfstyle]').forEach(function(e){ e.setAttribute('style', e.getAttribute('data-wfstyle')); e.removeAttribute('data-wfstyle'); e.removeAttribute('data-wfs'); });
 /* inline carriers: Webflow cannot insert b/small/cite/i/button with inner markup intact, so they arrive as
    <span data-wftag="b">; turn them back into the prototype's tags before site.js and the page script run */
 document.querySelectorAll('span[data-wftag]').forEach(function(sp){ var e = document.createElement(sp.getAttribute('data-wftag'));
