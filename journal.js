@@ -3,7 +3,7 @@
 window.JP = (() => {
 const ART = (window.CMS_ART && window.CMS_ART.length) ? window.CMS_ART : [
   {s:'should-exist-once', k:'Brand', m:6, d:'4 March 2027', img:'desk.jpg', t:['Why your website','should exist once.'],
-   ex:'A template that thousands of others use can never fully carry your brand. We share what we learned designing websites that belong to one owner.',
+   ex:'A design that thousands of others use can never fully carry your brand. We share what we learned designing websites that belong to one owner.',
    q:'A website is often the first room a client walks into.',
    body:['When we started JDC we kept seeing the same websites. Beautiful brands, careful work, and a homepage that thousands of others had bought too. The work was unique, the website was not.','A website is often the first room a client walks into. If that room looks like every other room, the client has to work harder to feel what makes you different. Most will not.','So we design every piece once. It is not a trick of scarcity; it is the only way we know to make something that can carry one brand completely, from the first word to the last animation.','When a piece is claimed, it leaves our collection for good. Its owner can build on it for years, knowing no one else will arrive in the same room.']},
   {s:'photos-that-feel-like-you', k:'Design', m:4, d:'18 February 2027', img:'studio.jpg', t:['Choosing photos that','feel like your salon.'],
@@ -17,7 +17,7 @@ const ART = (window.CMS_ART && window.CMS_ART.length) ? window.CMS_ART : [
   {s:'colours-in-one-minute', k:'Webflow', m:3, d:'21 January 2027', img:'creator.jpg', t:['Changing your colours','in one minute.'],
    ex:'How our variables restyle your whole website at once.',
    q:'Change one variable, and the whole website follows.',
-   body:['Every JDC template keeps its colours and fonts in variables. Change one, and the whole website follows.','Open the variables panel in Webflow, choose your main colour and replace it. Buttons, links, lines and backgrounds update together, on every page.','Our buyer guide shows which variable does what, so you never have to hunt for a colour hidden in a single button.']},
+   body:['Every JDC design keeps its colours and fonts in variables. Change one, and the whole website follows.','Open the variables panel in Webflow, choose your main colour and replace it. Buttons, links, lines and backgrounds update together, on every page.','Our buyer guide shows which variable does what, so you never have to hunt for a colour hidden in a single button.']},
   {s:'the-day-before-you-go-live', k:'Launch', m:6, d:'7 January 2027', img:'ritual.jpg', t:['The day before','you go live.'],
    ex:'A calm checklist for domains, forms and your first announcement.',
    q:'Go live calmly.',

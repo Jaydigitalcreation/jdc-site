@@ -42,7 +42,7 @@ function tile(t){
   return '<article data-n="' + t.n + '" data-price="' + t.price + '" class="tile" data-cat="' + t.cat + '" data-cursor="view"><a class="cover" href="/template-007" aria-label="View ' + esc(t.name) + '"></a>' +
     '<div class="ph"><img src="' + esc(t.img) + '" alt="' + esc(t.name) + '"' + (t.pos ? ' style="object-position:' + esc(t.pos) + '"' : '') + '><span class="bignum d">' + no + '</span></div>' +
     '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + t.pages + ' pages</div></div><div class="price">' + eur(t.price) + '</div></div>' +
-    '<div class="acts"><a class="btn btn-primary" href="/template-007"><span class="fill"></span>View template<span class="arr"></span></a><a class="btn btn-ghost-dark" href="/template-007#live"><span class="fill"></span>Live demo<span class="arr"></span></a></div>' +
+    '<div class="acts"><a class="btn btn-primary" href="/template-007"><span class="fill"></span>View design<span class="arr"></span></a><a class="btn btn-ghost-dark" href="/template-007#live"><span class="fill"></span>Live demo<span class="arr"></span></a></div>' +
     '<div class="live"><i class="blink"></i><span>' + live + '</span></div></article>';
 }
 var grid = q('#grid');
