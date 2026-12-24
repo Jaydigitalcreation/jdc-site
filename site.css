@@ -521,10 +521,10 @@ body.menu-open{overflow:hidden}
 @media (max-width:767px){.list li{text-wrap:balance}}
 @media (max-width:767px){.dark .list li::after, .on-dark .list li::after{background:rgba(242,238,231,.18)}}
 [hidden]{display:none!important}
-.pt{position:fixed;inset:0;z-index:3000;background:var(--midnight);pointer-events:none;opacity:0;animation:ptOut 1.2s .12s cubic-bezier(.65,0,.35,1) both}
-.pt.leave{opacity:1;animation:ptIn .7s cubic-bezier(.65,0,.35,1) both}
-@keyframes ptOut{from{opacity:1}to{opacity:0}}
-@keyframes ptIn{from{opacity:0}to{opacity:1}}
+.pt{position:fixed;inset:0;z-index:3000;background:var(--midnight);pointer-events:none;opacity:1;will-change:opacity;transition:opacity 1.1s cubic-bezier(.4,0,.2,1);animation:ptSafe 1.1s 3.6s both}
+.pt.open{opacity:0;animation:none}
+.pt.leave{opacity:1;animation:none;transition:opacity .64s cubic-bezier(.4,0,.6,1)}
+@keyframes ptSafe{to{opacity:0}}
 .pg-hero .bg{inset:-4%;will-change:transform}
 .pg-hero canvas.stars, .dial-hero canvas.stars, .lost canvas.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dial-hero>h1, .dial-hero>p, .dial-hero>.dial{position:relative}
@@ -749,3 +749,6 @@ body.pl-on{overflow:hidden}
 @media (max-width:767px){.weeks{margin-top:24px;padding-top:96px}}
 .f-links h2{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(242,238,231,.65);margin-bottom:26px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* single-column hero grids must be allowed to shrink (320px phones) */
+@media (max-width:991px){.in.ek,.in.pd{grid-template-columns:minmax(0,1fr)}}

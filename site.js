@@ -36,8 +36,31 @@ document.addEventListener('click', e => {
   e.preventDefault(); scrollToEl(el);
 });
 
-/* ---------------- Page transition: the night closes, then opens on the next page ---------------- */
+/* ---------------- Page transition: the night closes softly, then opens once the next page is ready ---------------- */
 const pt = $('.pt');
+const PT_OUT = 640;   /* the night closing, ms (matches .pt.leave in site.css) */
+let leaving = false;
+function ptOpen(){
+  if(!pt) return;
+  const open = () => requestAnimationFrame(() => requestAnimationFrame(() => { pt.classList.remove('leave'); pt.classList.add('open'); }));
+  if(document.readyState === 'complete') open();
+  else { addEventListener('load', open, { once:true }); setTimeout(open, 1800); }
+}
+ptOpen();
+function ptGo(href){
+  if(leaving) return; leaving = true;
+  if(pt && !RM) pt.classList.add('leave');
+  setTimeout(() => { location.href = href; }, pt && !RM ? PT_OUT + 60 : 0);
+}
+/* warm the next page while the night is still closing */
+const warm = new Set();
+function prefetch(a){
+  const href = a && a.getAttribute && a.getAttribute('href');
+  if(!href || !/^\/[\w-]*(\?.*)?$/.test(href) || warm.has(href) || href === location.pathname) return;
+  warm.add(href); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
+}
+document.addEventListener('pointerover', e => { if(e.pointerType === 'mouse') prefetch(e.target.closest && e.target.closest('a[href]')); }, { passive:true });
+document.addEventListener('touchstart', e => { prefetch(e.target.closest && e.target.closest('a[href]')); }, { passive:true });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if(!a || e.defaultPrevented) return;
   if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
@@ -47,12 +70,11 @@ document.addEventListener('click', e => {
   const here = location.pathname;
   e.preventDefault();
   if(file === here && hash){ const el = document.getElementById(hash); if(el) scrollToEl(el); history.replaceState(null,'','#'+hash); dispatchEvent(new HashChangeEvent('hashchange')); return; }
-  if(pt){ pt.classList.add('leave'); }
-  setTimeout(() => { location.href = href; }, RM ? 0 : 720);
+  ptGo(href);
 });
-addEventListener('pageshow', e => { if(e.persisted && pt) pt.classList.remove('leave'); });
+addEventListener('pageshow', e => { if(e.persisted){ leaving = false; if(pt){ pt.classList.remove('leave'); pt.classList.add('open'); } } });
 /* the same transition for a page opened from code (the journal's peeled corner) */
-JDC.go = href => { if(pt) pt.classList.add('leave'); setTimeout(() => { location.href = href; }, RM ? 0 : 720); };
+JDC.go = href => ptGo(href);
 
 /* ---------------- Typography: no orphans ---------------- */
 JDC.noOrphans = root => (root||document).querySelectorAll('main p, main h3, footer p, main li:not(.list li), main .desc, main summary').forEach(el => {
