@@ -682,29 +682,40 @@ if(params.has('day')) wl.classList.add('is-day');
     if(!h||h==='#'){ cta.setAttribute('data-pending',''); cta.addEventListener('click',e=>e.preventDefault()); }
   }
 
-  /* layout: beside the headline when there is room (right-hand edge of the hero, as large as the height allows), stacked below otherwise */
-  const BOT=24+54;                     /* gap + height of the product button under the phone */
-  const TOP=175, FOOT=40, MIN=.62;     /* phone top below the nav (hero coordinates), air under the button, smallest side scale */
+  /* layout: beside the headline the phone is as large as the hero allows, centred in the free zone and cut off by the marquee (12% of it);
+     the product button floats over it, level with the hero buttons. Stacked below the text otherwise. */
+  const TOP=190, CROP=.12, GAP=28, MAXS=1.5;
+  const lift=el=>{ let y=0; for(let e=el;e&&e!==hero;e=e.parentElement){ const m=getComputedStyle(e).transform; if(m&&m!=='none') y+=new DOMMatrix(m).m42; } return y; };  /* the intro slides blocks up 16px; measure where they settle */
   function place(){
-    hero.style.removeProperty('--hpMin');
     const hr=hero.getBoundingClientRect(), vw=hr.width, pad=parseFloat(getComputedStyle(hc).paddingLeft)||24;
     const h1=hc.querySelector('h1'), btns=[...hc.querySelectorAll('.btn')];
-    let side=false, s=.55, inset=pad, minH=0;
+    let side=false, s=.55, left=0, top=0, ctaTop=0;
     if(h1&&btns.length&&vw>1000){
       const rg=d.createRange(); rg.selectNodeContents(h1);
-      let right=0; [...rg.getClientRects()].forEach(r=>{ if(r.width>2&&r.height>2) right=Math.max(right,r.right); });
-      const lead=hc.querySelector('.lead'); if(lead) right=Math.max(right,lead.getBoundingClientRect().right);
-      btns.forEach(b=>{ right=Math.max(right,b.getBoundingClientRect().right); });
-      inset=Math.max(28,Math.round(pad*.5));
-      const sW=((vw-inset)-(right+40))/360, sH=(hr.height-TOP-BOT-FOOT)/740;
-      s=Math.min(Math.max(sH,MIN),sW,1);
-      if(s*360>=170){ side=true; minH=Math.ceil(TOP+740*s+BOT+FOOT); }
+      const rects=[...rg.getClientRects()].filter(r=>r.width>2&&r.height>2);
+      const lead=hc.querySelector('.lead'), leadR=lead?lead.getBoundingClientRect().right:0, btnR=Math.max.apply(null,btns.map(b=>b.getBoundingClientRect().right));
+      const h1R=Math.max.apply(null,rects.map(r=>r.right)), ctaW=(cta&&cta.offsetWidth)||204, zr=vw-pad;
+      const fit=(top,zl,center)=>{ zl=Math.max(zl,btnR+ctaW+56); const sW=(zr-zl)/360, sH=((hr.height-top)/(1-CROP))/740; return {s:Math.min(sH,sW,MAXS),top,zl,center}; };
+      /* A: the phone starts at the top and the free zone is right of the whole text block (centred in it);
+         B: it starts under the first headline line, so only the lines below it limit the width (kept to the right edge) */
+      const A=fit(TOP,Math.max(h1R,leadR,btnR)+GAP,true);
+      const l1=Math.min.apply(null,rects.map(r=>r.top)), l1b=Math.max.apply(null,rects.filter(r=>r.top<l1+12).map(r=>r.bottom));
+      const below=rects.filter(r=>r.top>l1+12), rB=Math.max.apply(null,below.map(r=>r.right).concat([leadR,btnR]));
+      const B=fit(Math.max(TOP,l1b-hr.top+16),rB+GAP,false);
+      const P=B.s>A.s*1.04?B:A;
+      s=P.s;
+      if(s*360>=210){
+        side=true; const w=360*s, H=740*s;
+        left=P.center?P.zl+(zr-P.zl-w)/2:zr-w; top=Math.max(P.top,hr.height-(1-CROP)*H);
+        const b0=btns[0].getBoundingClientRect(); ctaTop=(b0.top+b0.height/2-lift(btns[0]))-hr.top-top-29;
+      }
     }
-    if(!side){ const w=cl(vw*.64,230,340); s=w/360; }
+    if(!side){ const w=cl(vw*.7,230,360); s=w/360; }
     sc.classList.toggle('is-side',side);
     sc.style.setProperty('--s',s.toFixed(4));
-    if(side){ sc.style.setProperty('--hpTop',TOP+'px'); sc.style.setProperty('--hpRight',inset+'px'); sc.style.setProperty('--hpOver',cl(inset-28,0,24)+'px'); if(minH>hr.height) hero.style.setProperty('--hpMin',minH+'px'); }
-    else{ sc.style.removeProperty('--hpTop'); sc.style.removeProperty('--hpRight'); sc.style.removeProperty('--hpOver'); }
+    if(side){ sc.style.setProperty('--hpTop',Math.round(top)+'px'); sc.style.setProperty('--hpRight',Math.round(vw-left-360*s)+'px'); sc.style.setProperty('--hpOver',cl(pad-32,0,24)+'px'); sc.style.setProperty('--ctaTop',Math.round(ctaTop)+'px'); }
+    else ['--hpTop','--hpRight','--hpOver','--ctaTop'].forEach(k=>sc.style.removeProperty(k));
+    hero.style.removeProperty('--hpMin');
     sc.classList.add('is-ready');
   }
   place(); addEventListener('resize',place); addEventListener('load',place); d.fonts&&d.fonts.ready.then(place);
@@ -731,7 +742,7 @@ if(params.has('day')) wl.classList.add('is-day');
     raf=requestAnimationFrame(frame);
   }
   const wake=()=>{ if(!raf&&inView&&!d.hidden) raf=requestAnimationFrame(frame); };
-  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; wake(); },{rootMargin:'100px 0px'}).observe(sc);
+  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; sc.classList.toggle('is-off',!inView); wake(); },{rootMargin:'100px 0px'}).observe(sc);
   d.addEventListener('visibilitychange',wake);
   wake();
 })();
