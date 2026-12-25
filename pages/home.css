@@ -609,6 +609,7 @@ body.menu-open{overflow:hidden}
 .hero_phone_screen{position:absolute;left:3.33%;right:3.33%;top:1.62%;bottom:1.62%;border-radius:13.7% / 6.4%;overflow:hidden;background:var(--midnight)}
 /* the empty display: drop an image, a video or a screen recording in here and it fills the screen */
 .hero_phone_screen_content{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:var(--midnight)}
+.hero_phone_screen_content>div{position:absolute;left:0;top:0;width:100%;height:100%}
 .hero_phone_screen_content img,.hero_phone_screen_content video,.hero_phone_screen_content picture,.hero_phone_screen_content iframe,.hero_phone_screen_content .w-background-video{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border:0}
 .hero_phone_island{position:absolute;left:50%;top:2.2%;width:32.7%;height:4.5%;margin-left:-16.35%;border-radius:99px;background:#000;z-index:4;pointer-events:none}
 .hero_phone_edge{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:16.1% / 7.84%;pointer-events:none;background:var(--hp-deep);border:4px solid var(--hp-low)}
@@ -626,7 +627,7 @@ body.menu-open{overflow:hidden}
 .hero_phone_card_sub{margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.25;color:var(--tobacco)}
 /* product link under the phone: understated text link */
 .hero_product_cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding-bottom:3px;color:var(--linen);font-size:15px;font-weight:600;letter-spacing:.02em;line-height:26px;white-space:nowrap;text-shadow:0 0 14px rgba(18,27,43,.9),0 1px 2px rgba(18,27,43,.55)}
-.hero_product_cta::before{content:"";position:absolute;left:-30px;right:-30px;top:-14px;bottom:-14px;z-index:-1;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.5),rgba(18,27,43,0));pointer-events:none}
+.hero_product_cta::before{content:"";position:absolute;left:-44px;right:-44px;top:-22px;bottom:-22px;z-index:-1;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.74) 35%,rgba(18,27,43,0));filter:blur(6px);pointer-events:none}
 .hero_product_cta::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .8s var(--silk)}
 .hero_product_cta:hover::after,.hero_product_cta:focus-visible::after{transform:scaleX(1);transform-origin:left center}
 .hero_product_cta:hover .arr svg:first-child,.hero_product_cta:focus-visible .arr svg:first-child{transform:translateX(140%)}
