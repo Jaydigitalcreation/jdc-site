@@ -179,19 +179,6 @@ h1,h2,h3,blockquote{text-wrap:balance}
 .mouse{width:26px;height:42px;border:1.5px solid rgba(242,238,231,.7);border-radius:999px;position:relative;justify-self:center}
 .mouse i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--linen);animation:wheel 3s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}20%{opacity:1}75%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
-.rel-wrap{justify-self:end;perspective:900px}
-@media (min-width:1001px){.rel-wrap{position:absolute;right:var(--pad);top:var(--relTop,0px)}}
-.released{display:block;color:inherit}
-.rflip{position:relative;transform-style:preserve-3d;transition:transform 1.1s var(--silk)}
-@media (pointer:fine){ .released:hover .rflip{transform:rotateY(180deg)} }
-.rface{border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.rfront{display:flex;gap:18px;align-items:center;padding:14px 26px 14px 14px;background:rgba(18,27,43,.42);border:1px solid rgba(242,238,231,.2)}
-.rback{position:absolute;inset:0;transform:rotateY(180deg);background:var(--midnight);border:1px solid rgba(242,238,231,.2);display:grid;place-items:center;overflow:hidden;text-align:center}
-.rcat{position:relative;z-index:1;font-family:var(--display);font-style:italic;font-weight:300;font-size:34px;line-height:1}
-.rcat small{display:block;margin-top:10px;font-family:var(--body);font-style:normal;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,238,231,.6)}
-.released img{width:72px;height:90px;object-fit:cover;border-radius:14px}
-.released .n{font-family:var(--display);font-size:24px;font-weight:300;line-height:1.2}
-.rfront small{display:block;font-size:13px;color:rgba(242,238,231,.75)}
 
 /* ---------- Marquee: one consistent style ---------- */
 .marquee{overflow:hidden;border-bottom:1px solid rgba(59,74,92,.15);padding:28px 0}
@@ -242,7 +229,7 @@ section{position:relative}
 .back .cat{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(40px,4vw,60px);line-height:1;color:rgba(242,238,231,.9);text-align:center}
 .back .cat small{display:block;margin-top:20px;font-family:var(--body);font-style:normal;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:rgba(242,238,231,.55)}
 @media (pointer:fine){ .card:hover .flip{transform:rotateY(180deg)} }
-.card.flipped .flip,.released.flipped .rflip{transform:rotateY(180deg)}
+.card.flipped .flip{transform:rotateY(180deg)}
 .bignum{position:absolute;left:28px;bottom:24px;font-size:clamp(90px,10vw,160px);font-weight:100;line-height:.8;pointer-events:none;z-index:1}
 .pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .back .cat{position:relative;z-index:1}
@@ -255,7 +242,7 @@ section{position:relative}
 .front .bignum{color:transparent;-webkit-text-stroke:1px var(--linen);transition:opacity .5s var(--ease) .7s}
 .card.flipped .front .bignum{opacity:0;transition:opacity .2s linear 0s}
 @media (pointer:fine){ .card:hover .front .bignum{opacity:0;transition:opacity .2s linear 0s} }
-@media (hover:none),(pointer:coarse){ .card .media,.released{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none} }
+@media (hover:none),(pointer:coarse){ .card .media{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none} }
 .back .bignum{color:var(--linen);font-weight:200}
 .card .info{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:26px}
 .card .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -462,7 +449,7 @@ body.menu-open{overflow:hidden}
 /* ---------- Responsive ---------- */
 @media (max-width:1000px){
   .nav ul{display:none}.nav-in{padding:30px var(--pad)}
-  .hero-foot{grid-template-columns:1fr;gap:28px}.mouse,.rel-wrap{justify-self:start}
+  .hero-foot{grid-template-columns:1fr;gap:28px}.mouse{justify-self:start}
   .stats{grid-template-columns:repeat(2,1fr)}
   .col-head{grid-template-columns:1fr;gap:32px}
   .grid{grid-template-columns:1fr;row-gap:90px}.c1,.c2,.c3,.c4{grid-column:1;margin-top:0}.c1 .media,.c2 .media,.c3 .media{height:520px}
@@ -491,8 +478,6 @@ body.menu-open{overflow:hidden}
   .hero-foot{grid-template-columns:1fr;row-gap:14px;justify-items:center;padding:0 var(--pad) 40px}
   .mouse{grid-row:1;justify-self:center}
   .announce{border-bottom:0}
-  .rel-wrap{grid-row:3;justify-self:stretch;margin-top:46px}
-  .rfront{padding:12px 20px 12px 12px}
 
   /* collection: centred head, four stacked tiles */
   .col-head{text-align:center;justify-items:center;gap:26px;padding-bottom:34px}
@@ -605,3 +590,51 @@ body.menu-open{overflow:hidden}
 [data-wfs="sc0b4a6"]{grid-column:4 !important;grid-row:6 !important}
 [data-wfs="sd3a180"]{margin-top:36px !important}
 [data-wfs="s4ebab9"]{color:rgba(242,238,231,.7) !important}
+
+/* ---------- Hero product showcase: animated Tobacco phone, latest-release card, product link ---------- */
+.hero_product_showcase{--s:.55;--hp-deep:#5C3E28;--hp-low:#6C492F;--hp-high:#956C4D;--hp-back:#2A1C12;--hp-bezel:#0A1019;--hp-glint:rgba(242,238,231,.22);
+  position:relative;order:1;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;margin:8px auto 56px;visibility:hidden}
+@supports (color:color-mix(in srgb,red,blue)){
+  .hero_product_showcase{--hp-deep:color-mix(in srgb,var(--tobacco) 66%,#000);--hp-low:color-mix(in srgb,var(--tobacco) 78%,#000);--hp-high:color-mix(in srgb,var(--tobacco) 90%,var(--linen));--hp-back:color-mix(in srgb,var(--tobacco) 30%,#000)}
+}
+.hero_product_showcase.is-ready{visibility:visible}
+.hero_product_showcase.is-side{position:absolute;right:var(--pad);top:var(--hpTop,200px);margin:0;align-self:auto}
+.hero-foot{order:2}
+.hero_phone_box{position:relative;flex:none;width:calc(360px * var(--s));height:calc(740px * var(--s))}
+/* the phone is built at its native 360 x 740 size and scaled as one piece, so every edge, border and depth layer keeps the reference proportions */
+.hero_phone_stage{position:absolute;left:0;top:0;width:360px;height:740px;transform-origin:0 0;transform:scale(var(--s));perspective:1900px;pointer-events:none}
+.hero_phone_motion{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;transform:translate3d(0,var(--ty,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,-9deg));opacity:var(--op,1);will-change:transform}
+.hero_phone_frame{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--hp-bezel);border:5px solid var(--tobacco);border-radius:16.1% / 7.84%;box-shadow:inset 0 0 0 1px rgba(242,238,231,.2),inset 0 0 18px rgba(0,0,0,.65);transform-style:preserve-3d}
+.hero_phone_frame::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:linear-gradient(112deg,var(--hp-glint),rgba(242,238,231,0) 28%,rgba(242,238,231,0) 68%,rgba(242,238,231,.1));pointer-events:none;z-index:6}
+.hero_phone_screen{position:absolute;left:3.33%;right:3.33%;top:1.62%;bottom:1.62%;border-radius:13.7% / 6.4%;overflow:hidden;background:var(--midnight)}
+/* the empty display: drop an image, a video or a screen recording in here and it fills the screen */
+.hero_phone_screen_content{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:var(--midnight)}
+.hero_phone_screen_content img,.hero_phone_screen_content video,.hero_phone_screen_content picture,.hero_phone_screen_content iframe,.hero_phone_screen_content .w-background-video{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border:0}
+.hero_phone_island{position:absolute;left:50%;top:2.2%;width:32.7%;height:4.5%;margin-left:-16.35%;border-radius:99px;background:#000;z-index:4;pointer-events:none}
+.hero_phone_edge{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;border-radius:16.1% / 7.84%;pointer-events:none;background:var(--hp-deep);border:4px solid var(--hp-low)}
+.hero_phone_edge.is-b{background:var(--hp-low);border-color:var(--hp-high)}
+.hero_phone_edge.is-back{background:var(--hp-back);border:0}
+.hero_phone_btn{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,var(--hp-deep),var(--hp-high));pointer-events:none}
+.hero_phone_shadow{position:absolute;left:50%;bottom:-34px;width:311px;height:30px;margin-left:-155px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.6),rgba(18,27,43,0));transform:scale(var(--sh,1));opacity:var(--so,0);pointer-events:none;filter:blur(4px)}
+/* floating latest-release card: a sibling of the phone, so it never tilts with it */
+.hero_phone_card{position:absolute;z-index:5;top:calc(740px * var(--s) * .05);right:calc(-1 * min(78px, var(--pad) - 32px));display:flex;align-items:center;gap:14px;padding:14px 24px 14px 20px;background:var(--linen);border-radius:16px;box-shadow:0 12px 28px rgba(18,27,43,.24);white-space:nowrap;will-change:transform}
+.hero_phone_card_dot{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:var(--tobacco)}
+.hero_phone_card_dot::before,.hero_phone_card_dot::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:rgba(139,94,60,.5);animation:hpPulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.hero_phone_card_dot::after{animation-delay:1.2s}
+@keyframes hpPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+.hero_phone_card_title{margin:0;font-size:14px;font-weight:700;line-height:1.25;color:var(--midnight)}
+.hero_phone_card_sub{margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.25;color:var(--tobacco)}
+/* product link under the phone: understated text link */
+.hero_product_cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding-bottom:3px;color:var(--linen);font-size:15px;font-weight:600;letter-spacing:.02em;line-height:26px;white-space:nowrap;text-shadow:0 0 14px rgba(18,27,43,.9),0 1px 2px rgba(18,27,43,.55)}
+.hero_product_cta::before{content:"";position:absolute;left:-30px;right:-30px;top:-14px;bottom:-14px;z-index:-1;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.5),rgba(18,27,43,0));pointer-events:none}
+.hero_product_cta::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .8s var(--silk)}
+.hero_product_cta:hover::after,.hero_product_cta:focus-visible::after{transform:scaleX(1);transform-origin:left center}
+.hero_product_cta:hover .arr svg:first-child,.hero_product_cta:focus-visible .arr svg:first-child{transform:translateX(140%)}
+.hero_product_cta:hover .arr svg+svg,.hero_product_cta:focus-visible .arr svg+svg{transform:none}
+.hero_product_cta:focus-visible{outline:1px solid var(--linen);outline-offset:8px;border-radius:2px}
+/* stacked (tablet and mobile, or when the side is too narrow): centred under the hero text, card overlaps the top edge only slightly */
+.hero_product_showcase:not(.is-side) .hero_phone_card{top:-18px;right:calc(-1 * min(40px, var(--pad) - 16px));gap:10px;padding:10px 16px 10px 14px}
+@media (prefers-reduced-motion:reduce){
+  .hero_phone_card_dot::before,.hero_phone_card_dot::after{animation:none;opacity:0}
+  .hero_product_cta::after{transition:none}
+}

@@ -244,7 +244,7 @@ function sandField(host,cv,count,prox,touchMode){
 { const tm=!fine && matchMedia('(hover:none),(pointer:coarse)').matches;
   if(fine||tm){
     $$('.card .media').forEach(m=>sandField(m,m.querySelector('.back .pf'),tm?260:420,false,tm));
-    const rl=$('#released'); sandField(rl,rl.querySelector('.pf'),tm?120:170,false,tm);
+    const rl=$('#released'); if(rl&&rl.querySelector('.pf')) sandField(rl,rl.querySelector('.pf'),tm?120:170,false,tm);
   } }
 
 /* ---------------- Sky: image follows the mouse a little, stars drift away from the cursor ---------------- */
@@ -276,8 +276,8 @@ function sky(host,canvas,sceneEl,textEl,count,isOn){
 }
 const hero=$('#top');
 { const hc=$('#heroC'), ct=hc.querySelector('.ctas'), rw=$('.rel-wrap'), hf=$('.hero-foot');
-  const place=()=>{ const b=ct.querySelector('.btn'), r0=b.offsetParent===hc?0:ct.offsetTop, y=hc.offsetTop+r0+b.offsetTop+b.offsetHeight-rw.offsetHeight-hf.offsetTop; rw.style.setProperty('--relTop',y+'px'); };
-  place(); addEventListener('resize',place); addEventListener('load',place); document.fonts&&document.fonts.ready.then(place); }
+  if(rw){ const place=()=>{ const b=ct.querySelector('.btn'), r0=b.offsetParent===hc?0:ct.offsetTop, y=hc.offsetTop+r0+b.offsetTop+b.offsetHeight-rw.offsetHeight-hf.offsetTop; rw.style.setProperty('--relTop',y+'px'); };
+  place(); addEventListener('resize',place); addEventListener('load',place); document.fonts&&document.fonts.ready.then(place); } }
  let heroVisible=true; new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(hero);
 sky(hero,$('#stars'),document.createElement('i'),$('#heroC'),0,()=>heroVisible);
 /* ---------------- Hero room: winter atrium in 2.5D, by the clock in Amsterdam ----------------
@@ -648,3 +648,86 @@ if(params.has('day')) wl.classList.add('is-day');
       if(!ok){ note.textContent='That did not work. Please try again in a moment.'; return; }
       f.reset(); em.blur(); window.JDCThanks('list'); }); }); }
 
+/* ---------------- Hero product showcase: animated Tobacco phone + latest-release card ----------------
+   The phone is the Nouay "Best performed" phone (same geometry, depth layers, float and mouse tilt),
+   built at its native 360 x 740 size and scaled as one piece. Only the colour and the empty screen differ.
+   The layout wrapper (.hero_phone_box) and the card never move with the phone; only .hero_phone_motion does. */
+(function(){
+  const d=document, sc=d.querySelector('.hero_product_showcase'); if(!sc) return;
+  const hero=d.getElementById('top'), hc=d.getElementById('heroC');
+  const stage=sc.querySelector('.hero_phone_stage'), wrap=sc.querySelector('[data-hero-phone]'), card=sc.querySelector('.hero_phone_card'), cta=sc.querySelector('.hero_product_cta');
+  if(!hero||!hc||!stage||!wrap) return;
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), ez=t=>1-Math.pow(1-t,3), lp=(a,b,t)=>a+(b-a)*t;
+
+  /* 3D thickness: 24 stacked layers of 1.25px, a back plate and four side buttons (as on the Nouay phone) */
+  if(!wrap.querySelector('.hero_phone_edge')){
+    const N=24; let e;
+    for(let i=1;i<=N;i++){ e=d.createElement('div'); e.className='hero_phone_edge'+(i%2?'':' is-b'); e.setAttribute('aria-hidden','true'); e.style.transform='translateZ(-'+(i*1.25)+'px)'; wrap.insertBefore(e,wrap.firstChild); }
+    e=d.createElement('div'); e.className='hero_phone_edge is-back'; e.setAttribute('aria-hidden','true'); e.style.transform='translateZ(-'+((N+1)*1.25)+'px)'; wrap.insertBefore(e,wrap.firstChild);
+    [['right',-4,30,12],['left',-4,19,6],['left',-4,28,11],['left',-4,41,11]].forEach(b=>{ const x=d.createElement('div'); x.className='hero_phone_btn'; x.setAttribute('aria-hidden','true'); x.style[b[0]]=b[1]+'px'; x.style.top=b[2]+'%'; x.style.height=b[3]+'%'; x.style.transform='translateZ(-'+(N*.6)+'px)'; wrap.appendChild(x); });
+  }
+  const sh=d.createElement('div'); sh.className='hero_phone_shadow'; sh.setAttribute('aria-hidden','true'); stage.appendChild(sh);
+
+  /* product link: same rolling arrow as the buttons; stays inert until a real destination is set */
+  if(cta){
+    let arr=cta.querySelector('.arr'); const ARW='<svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>';
+    if(!arr){ arr=d.createElement('span'); arr.className='arr'; cta.appendChild(arr); }   /* the link text is a component prop, so the arrow is added here */
+    if(!arr.firstChild){ arr.setAttribute('aria-hidden','true'); arr.innerHTML=ARW+ARW; }
+    const h=cta.getAttribute('href');
+    if(!h||h==='#'){ cta.setAttribute('data-pending',''); cta.addEventListener('click',e=>e.preventDefault()); }
+  }
+
+  /* layout: beside the headline when there is room (top of the phone on the headline, link level with the buttons), stacked below otherwise */
+  const BOT=30+29;                     /* gap + height of the product link under the phone */
+  const lift=el=>{ let y=0; for(let e=el;e&&e!==hero;e=e.parentElement){ const m=getComputedStyle(e).transform; if(m&&m!=='none') y+=new DOMMatrix(m).m42; } return y; };  /* the intro slides blocks up 16px; measure where they settle */
+  function place(){
+    const hr=hero.getBoundingClientRect(), vw=hr.width, pad=parseFloat(getComputedStyle(hc).paddingLeft)||24;
+    const h1=hc.querySelector('h1'), btns=[...hc.querySelectorAll('.btn')];
+    let side=false, s=.55, top=0;
+    if(h1&&btns.length&&vw>1000){
+      const fs=parseFloat(getComputedStyle(h1).fontSize)||100, h1r=h1.getBoundingClientRect();
+      const rg=d.createRange(); rg.selectNodeContents(h1);
+      let right=0; [...rg.getClientRects()].forEach(r=>{ if(r.width>2&&r.height>2) right=Math.max(right,r.right); });
+      const lead=hc.querySelector('.lead'); if(lead) right=Math.max(right,lead.getBoundingClientRect().right);
+      btns.forEach(b=>{ right=Math.max(right,b.getBoundingClientRect().right); });
+      const yDown=lift(btns[0]);
+      const yTop=h1r.top+fs*.24, yBot=Math.max.apply(null,btns.map(b=>b.getBoundingClientRect().bottom))-yDown;
+      const free=(vw-pad)-(right+48), sH=(yBot-yTop-BOT)/740, sW=free/360;
+      s=Math.min(sH,sW);
+      if(s*360>=170){ side=true; const h=740*s+BOT; top=yTop+Math.max(0,(yBot-yTop-h)/2)-hr.top; }
+    }
+    if(!side){ const w=cl(vw*.56,210,300); s=w/360; }
+    sc.classList.toggle('is-side',side);
+    sc.style.setProperty('--s',s.toFixed(4));
+    if(side) sc.style.setProperty('--hpTop',Math.round(top)+'px'); else sc.style.removeProperty('--hpTop');
+    sc.classList.add('is-ready');
+  }
+  place(); addEventListener('resize',place); addEventListener('load',place); d.fonts&&d.fonts.ready.then(place);
+  if(window.ResizeObserver) new ResizeObserver(place).observe(hc);
+
+  /* motion */
+  let t0=null, mx=0, my=0, tx=0, ty=0, inView=true, raf=0;
+  const started=()=>sc.classList.contains('in')||!d.documentElement.classList.contains('hi-wait');
+  function pose(rise,t){
+    const sr=stage.getBoundingClientRect();
+    const fy=Math.sin(t*1.15)*9, fry=Math.sin(t*.7)*3, frx=Math.sin(t*.9)*1.6, sp=rm?0:cl(-((sr.top+sr.height/2)-innerHeight/2)/innerHeight,-1,1);
+    const ry=lp(-40,-9,rise)+fry+(fine?tx*10:0)+sp*12, rx=lp(60,0,rise)+frx+(fine?-ty*6:0), y=lp(110,0,rise)+fy;   /* the entrance rises 110px (240px on Nouay) so it never reaches the product link */
+    wrap.style.setProperty('--ry',ry.toFixed(2)+'deg'); wrap.style.setProperty('--rx',rx.toFixed(2)+'deg'); wrap.style.setProperty('--ty',y.toFixed(1)+'px'); wrap.style.setProperty('--op',String(cl(rise*2.4,0,1)));
+    sh.style.setProperty('--sh',(1-(fy+9)/18*.12).toFixed(3)); sh.style.setProperty('--so',String(cl(rise*1.2,0,1)*.9));
+    if(card&&!rm) card.style.transform='translate3d('+(-tx*22).toFixed(1)+'px,'+(-ty*14-Math.min(scrollY,900)*.04+Math.sin(t*.8+1.2)*4).toFixed(1)+'px,0)';
+  }
+  if(rm){ pose(1,0); return; }
+  if(fine) addEventListener('mousemove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; },{passive:true});
+  function frame(){
+    raf=0; if(!inView||d.hidden) return;
+    const now=performance.now(); if(t0===null&&started()) t0=now;
+    tx+=(mx-tx)*.05; ty+=(my-ty)*.05;
+    pose(t0===null?0:ez(cl((now-t0)/2600,0,1)),now/1000);
+    raf=requestAnimationFrame(frame);
+  }
+  const wake=()=>{ if(!raf&&inView&&!d.hidden) raf=requestAnimationFrame(frame); };
+  new IntersectionObserver(es=>{ inView=es[0].isIntersecting; wake(); },{rootMargin:'100px 0px'}).observe(sc);
+  d.addEventListener('visibilitychange',wake);
+  wake();
+})();
