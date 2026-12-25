@@ -181,10 +181,10 @@ h1,h2,h3,blockquote{text-wrap:balance}
 @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}20%{opacity:1}75%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
 
 /* ---------- Marquee: one consistent style ---------- */
-.marquee{overflow:hidden;border-bottom:1px solid rgba(59,74,92,.15);padding:28px 0}
+.marquee{overflow:hidden;background:var(--midnight);color:var(--linen);padding:28px 0}
 .marquee .track{display:flex;gap:44px;width:max-content;animation:mq 60s linear infinite;align-items:center}
 .marquee .w{font-size:13.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;white-space:nowrap}
-.marquee .dot{width:5px;height:5px;border-radius:50%;background:var(--tobacco);flex:none}
+.marquee .dot{width:5px;height:5px;border-radius:50%;background:var(--linen);flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- Sections ---------- */
