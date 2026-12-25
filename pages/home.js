@@ -279,12 +279,14 @@ const hero=$('#top');
   if(rw){ const place=()=>{ const b=ct.querySelector('.btn'), r0=b.offsetParent===hc?0:ct.offsetTop, y=hc.offsetTop+r0+b.offsetTop+b.offsetHeight-rw.offsetHeight-hf.offsetTop; rw.style.setProperty('--relTop',y+'px'); };
   place(); addEventListener('resize',place); addEventListener('load',place); document.fonts&&document.fonts.ready.then(place); } }
  let heroVisible=true; new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(hero);
-sky(hero,$('#stars'),document.createElement('i'),$('#heroC'),0,()=>heroVisible);
+/* the hero is a light textured surface now: no winter photos, WebGL room, snow, stars or dune (the code below stays for reference, switched off) */
+const HERO_ROOM=false;
+if(HERO_ROOM) sky(hero,$('#stars'),document.createElement('i'),$('#heroC'),0,()=>heroVisible);
 /* ---------------- Hero room: winter atrium in 2.5D, by the clock in Amsterdam ----------------
    00–06 night | 06–12 morning | 12–18 afternoon | 18–24 evening.
    A depth map drawn here gives the photo parallax; the olive tree and pampas sway;
    snow falls behind the glass; sunlight flickers in the day, the lights breathe at night. */
-{
+if(HERO_ROOM){
   const ORDER=['morning','afternoon','evening','night'], LABEL={morning:'Winter morning',afternoon:'Winter afternoon',evening:'Winter evening',night:'Winter night'};
   const IA=1672/941, FOCUS=[.42,.5], fx=()=>innerWidth<=760?.6:FOCUS[0]; /* mobile: shift right so tree, sofa and stairs all show */
   const bg=$('#scene .bg');
@@ -427,7 +429,7 @@ void main(){
 }
 
 /* magic sand rising from the dunes */
-{ const cv=$('#dune'), c=cv.getContext('2d'), dp=Math.min(devicePixelRatio,2); let W=0,H=0;
+if(HERO_ROOM){ const cv=$('#dune'), c=cv.getContext('2d'), dp=Math.min(devicePixelRatio,2); let W=0,H=0;
   const size=()=>{ W=hero.clientWidth; H=hero.clientHeight; cv.width=W*dp; cv.height=H*dp; }; size(); addEventListener('resize',size);
   // dune ridge: low on the left, rising toward the right (matches the photo)
   const ridge=x=>H*(.66-.08*Math.sin(x*1.1+.4)+.05*x);
@@ -669,38 +671,40 @@ if(params.has('day')) wl.classList.add('is-day');
   }
   const sh=d.createElement('div'); sh.className='hero_phone_shadow'; sh.setAttribute('aria-hidden','true'); stage.appendChild(sh);
 
-  /* product link: same rolling arrow as the buttons; stays inert until a real destination is set */
+  /* product button: the same .btn as the rest of the site (fill from the entry point, rolling label, arrow swap); stays inert until a real destination is set */
   if(cta){
-    let arr=cta.querySelector('.arr'); const ARW='<svg width="18" height="10" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>';
-    if(!arr){ arr=d.createElement('span'); arr.className='arr'; cta.appendChild(arr); }   /* the link text is a component prop, so the arrow is added here */
-    if(!arr.firstChild){ arr.setAttribute('aria-hidden','true'); arr.innerHTML=ARW+ARW; }
+    const lab=cta.querySelector('.hero_product_cta_label');
+    if(lab&&!lab.querySelector('.roll')){   /* the label is a component prop (a text block), so the rolling pair is built here */
+      const t=lab.textContent.trim(), r=d.createElement('span'), a=d.createElement('i'), b=d.createElement('i');
+      r.className='roll'; a.textContent=t; b.textContent=t; b.setAttribute('aria-hidden','true'); r.appendChild(a); r.appendChild(b); lab.textContent=''; lab.appendChild(r);
+    }
     const h=cta.getAttribute('href');
     if(!h||h==='#'){ cta.setAttribute('data-pending',''); cta.addEventListener('click',e=>e.preventDefault()); }
   }
 
-  /* layout: beside the headline when there is room (top of the phone on the headline, link level with the buttons), stacked below otherwise */
-  const BOT=30+29;                     /* gap + height of the product link under the phone */
-  const lift=el=>{ let y=0; for(let e=el;e&&e!==hero;e=e.parentElement){ const m=getComputedStyle(e).transform; if(m&&m!=='none') y+=new DOMMatrix(m).m42; } return y; };  /* the intro slides blocks up 16px; measure where they settle */
+  /* layout: beside the headline when there is room (right-hand edge of the hero, as large as the height allows), stacked below otherwise */
+  const BOT=24+54;                     /* gap + height of the product button under the phone */
+  const TOP=175, FOOT=40, MIN=.62;     /* phone top below the nav (hero coordinates), air under the button, smallest side scale */
   function place(){
+    hero.style.removeProperty('--hpMin');
     const hr=hero.getBoundingClientRect(), vw=hr.width, pad=parseFloat(getComputedStyle(hc).paddingLeft)||24;
     const h1=hc.querySelector('h1'), btns=[...hc.querySelectorAll('.btn')];
-    let side=false, s=.55, top=0;
+    let side=false, s=.55, inset=pad, minH=0;
     if(h1&&btns.length&&vw>1000){
-      const fs=parseFloat(getComputedStyle(h1).fontSize)||100, h1r=h1.getBoundingClientRect();
       const rg=d.createRange(); rg.selectNodeContents(h1);
       let right=0; [...rg.getClientRects()].forEach(r=>{ if(r.width>2&&r.height>2) right=Math.max(right,r.right); });
       const lead=hc.querySelector('.lead'); if(lead) right=Math.max(right,lead.getBoundingClientRect().right);
       btns.forEach(b=>{ right=Math.max(right,b.getBoundingClientRect().right); });
-      const yDown=lift(btns[0]);
-      const yTop=h1r.top+fs*.24, yBot=Math.max.apply(null,btns.map(b=>b.getBoundingClientRect().bottom))-yDown;
-      const free=(vw-pad)-(right+48), sH=(yBot-yTop-BOT)/740, sW=free/360;
-      s=Math.min(sH,sW);
-      if(s*360>=170){ side=true; const h=740*s+BOT; top=yTop+Math.max(0,(yBot-yTop-h)/2)-hr.top; }
+      inset=Math.max(28,Math.round(pad*.5));
+      const sW=((vw-inset)-(right+40))/360, sH=(hr.height-TOP-BOT-FOOT)/740;
+      s=Math.min(Math.max(sH,MIN),sW,1);
+      if(s*360>=170){ side=true; minH=Math.ceil(TOP+740*s+BOT+FOOT); }
     }
-    if(!side){ const w=cl(vw*.56,210,300); s=w/360; }
+    if(!side){ const w=cl(vw*.64,230,340); s=w/360; }
     sc.classList.toggle('is-side',side);
     sc.style.setProperty('--s',s.toFixed(4));
-    if(side) sc.style.setProperty('--hpTop',Math.round(top)+'px'); else sc.style.removeProperty('--hpTop');
+    if(side){ sc.style.setProperty('--hpTop',TOP+'px'); sc.style.setProperty('--hpRight',inset+'px'); sc.style.setProperty('--hpOver',cl(inset-28,0,24)+'px'); if(minH>hr.height) hero.style.setProperty('--hpMin',minH+'px'); }
+    else{ sc.style.removeProperty('--hpTop'); sc.style.removeProperty('--hpRight'); sc.style.removeProperty('--hpOver'); }
     sc.classList.add('is-ready');
   }
   place(); addEventListener('resize',place); addEventListener('load',place); d.fonts&&d.fonts.ready.then(place);
@@ -731,3 +735,7 @@ if(params.has('day')) wl.classList.add('is-day');
   d.addEventListener('visibilitychange',wake);
   wake();
 })();
+
+/* the nav floats on the light hero: the linen logo gets an exact Midnight (#121B2B) tint while the bar is transparent (CSS: .nav:not(.scrolled) .logo) */
+{ const f=document.createElementNS('http://www.w3.org/2000/svg','svg'); f.setAttribute('width','0'); f.setAttribute('height','0'); f.setAttribute('aria-hidden','true'); f.style.cssText='position:absolute;width:0;height:0';
+  f.innerHTML='<filter id="jdcLogoMidnight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.0706  0 0 0 0 0.1059  0 0 0 0 0.1686  0 0 0 1 0"/></filter>'; document.body.appendChild(f); }

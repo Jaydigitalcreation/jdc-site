@@ -109,7 +109,7 @@ h1,h2,h3,blockquote{text-wrap:balance}
 .announce span{position:absolute;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:0;filter:blur(6px);transform:translateY(10px);transition:all 1s var(--ease)}
 .announce span.on{opacity:1;filter:none;transform:none}
 .announce span.out{opacity:0;filter:blur(6px);transform:translateY(-10px)}
-.nav{position:sticky;top:0;z-index:50;color:var(--linen);transition:background .7s var(--ease),backdrop-filter .7s}
+.nav{position:sticky;top:0;z-index:50;color:var(--linen);transition:background .7s var(--ease),backdrop-filter .7s,color .7s var(--ease)}
 .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:48px var(--pad);transition:padding .7s var(--ease)}
 .nav.scrolled{background:rgba(18,27,43,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .nav.scrolled .nav-in{padding:24px var(--pad)}
@@ -129,7 +129,7 @@ h1,h2,h3,blockquote{text-wrap:balance}
 .pill-bag:hover{background:var(--linen);color:var(--midnight)}
 
 /* ---------- Hero: 3D sky ---------- */
-.hero{position:relative;min-height:calc(100vh - 46px);margin-top:calc(-1 * var(--navh));padding-top:var(--navh);background:var(--midnight);color:var(--linen);overflow:hidden;display:flex;flex-direction:column;perspective:1200px}
+.hero{position:relative;min-height:max(calc(100vh - 46px),var(--hpMin,0px));margin-top:calc(-1 * var(--navh));padding-top:var(--navh);background:#F9F9F9;color:var(--midnight);overflow:hidden;display:flex;flex-direction:column;perspective:1200px}
 .scene{position:absolute;inset:-4%;will-change:transform;transform-style:preserve-3d}
 .scene .bg{position:absolute;inset:0;background:url(https://cdn.prod.website-files.com/6b285498f73e477aafdb9424/6b2856cd89f09f279f6728de_hero-night.jpg) 30% center/cover;animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.1) translateX(-1.2%)}}
@@ -593,12 +593,12 @@ body.menu-open{overflow:hidden}
 
 /* ---------- Hero product showcase: animated Tobacco phone, latest-release card, product link ---------- */
 .hero_product_showcase{--s:.55;--hp-deep:#5C3E28;--hp-low:#6C492F;--hp-high:#956C4D;--hp-back:#2A1C12;--hp-bezel:#0A1019;--hp-glint:rgba(242,238,231,.22);
-  position:relative;order:1;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;margin:8px auto 56px;visibility:hidden}
+  position:relative;order:1;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;margin:64px auto 56px;visibility:hidden}
 @supports (color:color-mix(in srgb,red,blue)){
   .hero_product_showcase{--hp-deep:color-mix(in srgb,var(--tobacco) 66%,#000);--hp-low:color-mix(in srgb,var(--tobacco) 78%,#000);--hp-high:color-mix(in srgb,var(--tobacco) 90%,var(--linen));--hp-back:color-mix(in srgb,var(--tobacco) 30%,#000)}
 }
 .hero_product_showcase.is-ready{visibility:visible}
-.hero_product_showcase.is-side{position:absolute;right:var(--pad);top:var(--hpTop,200px);margin:0;align-self:auto}
+.hero_product_showcase.is-side{position:absolute;right:var(--hpRight,var(--pad));top:var(--hpTop,175px);margin:0;align-self:auto}
 .hero-foot{order:2}
 .hero_phone_box{position:relative;flex:none;width:calc(360px * var(--s));height:calc(740px * var(--s))}
 /* the phone is built at its native 360 x 740 size and scaled as one piece, so every edge, border and depth layer keeps the reference proportions */
@@ -618,7 +618,7 @@ body.menu-open{overflow:hidden}
 .hero_phone_btn{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,var(--hp-deep),var(--hp-high));pointer-events:none}
 .hero_phone_shadow{position:absolute;left:50%;bottom:-34px;width:311px;height:30px;margin-left:-155px;border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.6),rgba(18,27,43,0));transform:scale(var(--sh,1));opacity:var(--so,0);pointer-events:none;filter:blur(4px)}
 /* floating latest-release card: a sibling of the phone, so it never tilts with it */
-.hero_phone_card{position:absolute;z-index:5;top:calc(740px * var(--s) * .05);right:calc(-1 * min(78px, var(--pad) - 32px));display:flex;align-items:center;gap:14px;padding:14px 24px 14px 20px;background:var(--linen);border-radius:16px;box-shadow:0 12px 28px rgba(18,27,43,.24);white-space:nowrap;will-change:transform}
+.hero_phone_card{position:absolute;z-index:5;bottom:calc(100% - 8px);right:calc(-1 * var(--hpOver,0px));display:flex;align-items:center;gap:14px;padding:14px 24px 14px 20px;background:var(--linen);border-radius:16px;box-shadow:0 12px 28px rgba(18,27,43,.24);white-space:nowrap;will-change:transform}
 .hero_phone_card_dot{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:var(--tobacco)}
 .hero_phone_card_dot::before,.hero_phone_card_dot::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:rgba(139,94,60,.5);animation:hpPulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
 .hero_phone_card_dot::after{animation-delay:1.2s}
@@ -626,16 +626,35 @@ body.menu-open{overflow:hidden}
 .hero_phone_card_title{margin:0;font-size:14px;font-weight:700;line-height:1.25;color:var(--midnight)}
 .hero_phone_card_sub{margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.25;color:var(--tobacco)}
 /* product link under the phone: understated text link */
-.hero_product_cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding-bottom:3px;color:var(--linen);font-size:15px;font-weight:600;letter-spacing:.02em;line-height:26px;white-space:nowrap;text-shadow:0 0 14px rgba(18,27,43,.9),0 1px 2px rgba(18,27,43,.55)}
-.hero_product_cta::before{content:"";position:absolute;left:-44px;right:-44px;top:-22px;bottom:-22px;z-index:-1;background:radial-gradient(ellipse closest-side,rgba(18,27,43,.74) 35%,rgba(18,27,43,0));filter:blur(6px);pointer-events:none}
-.hero_product_cta::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .8s var(--silk)}
-.hero_product_cta:hover::after,.hero_product_cta:focus-visible::after{transform:scaleX(1);transform-origin:left center}
-.hero_product_cta:hover .arr svg:first-child,.hero_product_cta:focus-visible .arr svg:first-child{transform:translateX(140%)}
-.hero_product_cta:hover .arr svg+svg,.hero_product_cta:focus-visible .arr svg+svg{transform:none}
-.hero_product_cta:focus-visible{outline:1px solid var(--linen);outline-offset:8px;border-radius:2px}
-/* stacked (tablet and mobile, or when the side is too narrow): centred under the hero text, card overlaps the top edge only slightly */
-.hero_product_showcase:not(.is-side) .hero_phone_card{top:-18px;right:calc(-1 * min(40px, var(--pad) - 16px));gap:10px;padding:10px 16px 10px 14px}
+/* product button: the site's .btn (outlined Midnight, as the secondary hero button); the label is a text block that the script turns into the rolling pair */
+.hero_product_cta{margin-top:24px;height:54px;padding:0 26px;font-size:14.5px}
+.hero_product_cta_label{margin:0;display:block;color:inherit;font:inherit;letter-spacing:inherit}
+/* the card sits on the phone's top edge, overlapping it by 8px only; stacked (tablet and mobile): centred under the hero text */
+.hero_product_showcase:not(.is-side) .hero_phone_card{right:calc(-1 * min(24px, var(--pad) - 20px));gap:10px;padding:10px 16px 10px 14px}
 @media (prefers-reduced-motion:reduce){
   .hero_phone_card_dot::before,.hero_phone_card_dot::after{animation:none;opacity:0}
-  .hero_product_cta::after{transition:none}
 }
+
+/* ---------------- Hero: light textured surface (#F2F2F2) with Midnight text ----------------
+   No photos: a fine paper grain plus a very faint mottling, drawn as inline SVG noise (no request, tiles seamlessly).
+   The grain darkens by about 7, so the base is #F9F9F9 and the average reads #F2F2F2; the bottom fades into the page colour. */
+.hero .scene,.hero .veil,.hero #snow,.hero #stars,.hero #dune{display:none}
+.hero::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  background-image:linear-gradient(180deg,rgba(242,242,242,0) 74%,#F2F2F2 100%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .25 0 0 0 0 .25 0 0 0 -2.6 1.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.16'/%3E%3C/svg%3E"),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .25 0 0 0 0 .25 0 0 0 -1.8 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.05'/%3E%3C/svg%3E");
+  background-size:100% 100%,260px 260px,700px 700px;background-repeat:no-repeat,repeat,repeat}
+.hero .lead{color:rgba(18,27,43,.82);text-shadow:none}
+.hero h1 .caret::after{background:var(--midnight)}
+.hero .coords{color:rgba(18,27,43,.62)}
+.hero .mouse{border-color:rgba(18,27,43,.55)}
+.hero .mouse i{background:var(--midnight)}
+.hero .btn-ghost-light{border-color:var(--midnight);color:var(--midnight)}
+.hero .btn-ghost-light .fill{background:var(--midnight)}
+.hero .btn-ghost-light:hover{color:var(--linen);border-color:var(--midnight)}
+/* nav over the light hero (transparent bar): Midnight links, logo, bag pill and burger; once scrolled the dark bar keeps the linen ones */
+.nav:not(.scrolled){color:var(--midnight)}
+.nav:not(.scrolled) .logo{filter:url(#jdcLogoMidnight)}
+.nav:not(.scrolled) .pill-bag{border-color:rgba(18,27,43,.4)}
+.nav:not(.scrolled) .pill-bag:hover{background:var(--midnight);color:var(--linen)}
+.nav:not(.scrolled) .burger i{background:var(--midnight)}
