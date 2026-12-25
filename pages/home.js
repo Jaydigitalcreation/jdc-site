@@ -657,7 +657,7 @@ if(params.has('day')) wl.classList.add('is-day');
 (function(){
   const d=document, sc=d.querySelector('.hero_product_showcase'); if(!sc) return;
   const hero=d.getElementById('top'), hc=d.getElementById('heroC');
-  const stage=sc.querySelector('.hero_phone_stage'), wrap=sc.querySelector('[data-hero-phone]'), card=sc.querySelector('.hero_phone_card'), cta=sc.querySelector('.hero_product_cta');
+  const stage=sc.querySelector('.hero_phone_stage'), wrap=sc.querySelector('[data-hero-phone]'), card=sc.querySelector('.hero_phone_card');
   if(!hero||!hc||!stage||!wrap) return;
   const rm=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), ez=t=>1-Math.pow(1-t,3), lp=(a,b,t)=>a+(b-a)*t;
@@ -671,51 +671,39 @@ if(params.has('day')) wl.classList.add('is-day');
   }
   const sh=d.createElement('div'); sh.className='hero_phone_shadow'; sh.setAttribute('aria-hidden','true'); stage.appendChild(sh);
 
-  /* product button: the same .btn as the rest of the site (fill from the entry point, rolling label, arrow swap); stays inert until a real destination is set */
-  if(cta){
-    const lab=cta.querySelector('.hero_product_cta_label');
-    if(lab&&!lab.querySelector('.roll')){   /* the label is a component prop (a text block), so the rolling pair is built here */
-      const t=lab.textContent.trim(), r=d.createElement('span'), a=d.createElement('i'), b=d.createElement('i');
-      r.className='roll'; a.textContent=t; b.textContent=t; b.setAttribute('aria-hidden','true'); r.appendChild(a); r.appendChild(b); lab.textContent=''; lab.appendChild(r);
-    }
-    const h=cta.getAttribute('href');
-    if(!h||h==='#'){ cta.setAttribute('data-pending',''); cta.addEventListener('click',e=>e.preventDefault()); }
-  }
+  /* the phone is the link to the product page; inert until a real destination is set */
+  const link=sc.querySelector('.hero_phone_link');
+  if(link){ const h=link.getAttribute('href'); if(!h||h==='#'){ link.setAttribute('data-pending',''); link.addEventListener('click',e=>e.preventDefault()); } }
 
-  /* layout: beside the headline the phone is as large as the hero allows, centred in the free zone and cut off by the marquee (12% of it);
-     the product button floats over it, level with the hero buttons. Stacked below the text otherwise. */
-  const TOP=190, CROP=.12, GAP=28, MAXS=1.5;
-  const lift=el=>{ let y=0; for(let e=el;e&&e!==hero;e=e.parentElement){ const m=getComputedStyle(e).transform; if(m&&m!=='none') y+=new DOMMatrix(m).m42; } return y; };  /* the intro slides blocks up 16px; measure where they settle */
+  /* layout: beside the headline the phone is as large as the hero allows, flush with the right page margin (the Bag button's edge), its top level with
+     the headline, cut off by the marquee (12% of it). The release card hangs on its left edge. Stacked below the text otherwise. */
+  const CROP=.12, GAP=28, MAXS=1.5;
   function place(){
     const hr=hero.getBoundingClientRect(), vw=hr.width, pad=parseFloat(getComputedStyle(hc).paddingLeft)||24;
     const h1=hc.querySelector('h1'), btns=[...hc.querySelectorAll('.btn')];
-    let side=false, s=.55, left=0, top=0, ctaTop=0;
+    let side=false, s=.55, left=0, top=0;
     if(h1&&btns.length&&vw>1000){
-      const rg=d.createRange(); rg.selectNodeContents(h1);
+      const fs=parseFloat(getComputedStyle(h1).fontSize)||100, rg=d.createRange(); rg.selectNodeContents(h1);
       const rects=[...rg.getClientRects()].filter(r=>r.width>2&&r.height>2);
       const lead=hc.querySelector('.lead'), leadR=lead?lead.getBoundingClientRect().right:0, btnR=Math.max.apply(null,btns.map(b=>b.getBoundingClientRect().right));
-      const h1R=Math.max.apply(null,rects.map(r=>r.right)), ctaW=(cta&&cta.offsetWidth)||204, zr=vw-pad;
-      const fit=(top,zl,center)=>{ zl=Math.max(zl,btnR+ctaW+56); const sW=(zr-zl)/360, sH=((hr.height-top)/(1-CROP))/740; return {s:Math.min(sH,sW,MAXS),top,zl,center}; };
-      /* A: the phone starts at the top and the free zone is right of the whole text block (centred in it);
-         B: it starts under the first headline line, so only the lines below it limit the width (kept to the right edge) */
-      const A=fit(TOP,Math.max(h1R,leadR,btnR)+GAP,true);
+      const h1R=Math.max.apply(null,rects.map(r=>r.right)), hang=((card&&card.offsetWidth)||222)-40, zr=vw-pad;
+      const TOP=Math.round(h1.getBoundingClientRect().top+fs*.24-hr.top);    /* where the capitals start */
+      const fit=(top,zl)=>{ zl=Math.max(zl,Math.max(leadR,btnR)+hang+24); const sW=(zr-zl)/360, sH=((hr.height-top)/(1-CROP))/740; return {s:Math.min(sH,sW,MAXS),top}; };
+      /* A: top level with the headline, the zone is right of the whole text block;
+         B: it starts under the first headline line, so only the lines below it limit the width */
+      const A=fit(TOP,Math.max(h1R,leadR,btnR)+GAP);
       const l1=Math.min.apply(null,rects.map(r=>r.top)), l1b=Math.max.apply(null,rects.filter(r=>r.top<l1+12).map(r=>r.bottom));
       const below=rects.filter(r=>r.top>l1+12), rB=Math.max.apply(null,below.map(r=>r.right).concat([leadR,btnR]));
-      const B=fit(Math.max(TOP,l1b-hr.top+16),rB+GAP,false);
+      const B=fit(Math.max(TOP,Math.round(l1b-hr.top+16)),rB+GAP);
       const P=B.s>A.s*1.04?B:A;
       s=P.s;
-      if(s*360>=210){
-        side=true; const w=360*s, H=740*s;
-        left=P.center?P.zl+(zr-P.zl-w)/2:zr-w; top=Math.max(P.top,hr.height-(1-CROP)*H);
-        const b0=btns[0].getBoundingClientRect(); ctaTop=(b0.top+b0.height/2-lift(btns[0]))-hr.top-top-29;
-      }
+      if(s*360>=210){ side=true; const H=740*s; left=zr-360*s; top=Math.max(P.top,hr.height-(1-CROP)*H); }
     }
     if(!side){ const w=cl(vw*.7,230,360); s=w/360; }
     sc.classList.toggle('is-side',side);
     sc.style.setProperty('--s',s.toFixed(4));
-    if(side){ sc.style.setProperty('--hpTop',Math.round(top)+'px'); sc.style.setProperty('--hpRight',Math.round(vw-left-360*s)+'px'); sc.style.setProperty('--hpOver',cl(pad-32,0,24)+'px'); sc.style.setProperty('--ctaTop',Math.round(ctaTop)+'px'); }
-    else ['--hpTop','--hpRight','--hpOver','--ctaTop'].forEach(k=>sc.style.removeProperty(k));
-    hero.style.removeProperty('--hpMin');
+    if(side){ sc.style.setProperty('--hpTop',Math.round(top)+'px'); sc.style.setProperty('--hpRight',Math.round(vw-left-360*s)+'px'); }
+    else ['--hpTop','--hpRight'].forEach(k=>sc.style.removeProperty(k));
     sc.classList.add('is-ready');
   }
   place(); addEventListener('resize',place); addEventListener('load',place); d.fonts&&d.fonts.ready.then(place);
