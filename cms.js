@@ -9,7 +9,10 @@ var esc = function(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').
 /* "Maison Aure" -> Maison <em>Aure</em> (the last word is the italic one) */
 var nm = function(name){ var w = String(name).trim().split(/\s+/), last = w.pop(); return (w.length ? esc(w.join(' ')) + ' ' : '') + '<em>' + esc(last) + '</em>'; };
 var pad = function(n){ return String(n).padStart(3, '0'); };
-var eur = function(n){ return '\u20ac' + Number(n).toLocaleString('en-US'); };
+var eur = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
+var pg = function(n){ return n === 1 ? 'One-pager' : n + ' pages'; };
+/* designs that have their own live site: the tile links straight to it (no separate product page yet) */
+var DEMO = {nouay: 'https://no-1-nouay-ugc.webflow.io/'};
 var OPT = {c980c8e3d80083cc0e9a6b9c0d6dfba2: 'beauty', '6d234704a23aab274bf3f165e35f4fdc': 'wellness', '963d93d2cde13a2246e5dd8b5e4bcf84': 'creators'};
 var CATS = ['beauty', 'wellness', 'creators'];
 var LABEL = {beauty: 'Beauty', wellness: 'Wellness', creators: 'Creators'};
@@ -35,14 +38,15 @@ function tile(t){
   var no = pad(t.n), name = nm(t.name);
   if(t.claimed) return '<article data-n="' + t.n + '" data-price="0" class="tile imprint" data-cat="' + t.cat + '"><a class="cover" href="/archive" aria-label="' + esc(t.name) + ', claimed"></a>' +
     '<div class="ph"><span class="bignum d">' + no + '</span><span class="stamp">Claimed | ' + esc(t.month) + '</span></div>' +
-    '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + t.pages + ' pages</div></div><div class="price">Claimed</div></div>' +
+    '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + pg(t.pages) + '</div></div><div class="price">Claimed</div></div>' +
     '<div class="acts"><a class="btn btn-ghost-dark" href="/archive"><span class="fill"></span>See the claimed archive<span class="arr"></span></a></div>' +
     '<div class="live claimed"><i class="blink"></i><span>Claimed. This piece now belongs to its owner.</span></div></article>';
   var live = esc(t.live).replace(/^Live:/, '<b>Live:</b>');
-  return '<article data-n="' + t.n + '" data-price="' + t.price + '" class="tile" data-cat="' + t.cat + '" data-cursor="view"><a class="cover" href="/template-007" aria-label="View ' + esc(t.name) + '"></a>' +
+  var demo = DEMO[t.slug], hv = demo ? demo : '/template-007', tg = demo ? ' target="_blank" rel="noopener"' : '';
+  return '<article data-n="' + t.n + '" data-price="' + t.price + '" class="tile" data-cat="' + t.cat + '" data-cursor="view"><a class="cover" href="' + hv + '"' + tg + ' aria-label="View ' + esc(t.name) + '"></a>' +
     '<div class="ph"><img src="' + esc(t.img) + '" alt="' + esc(t.name) + '"' + (t.pos ? ' style="object-position:' + esc(t.pos) + '"' : '') + '><span class="bignum d">' + no + '</span></div>' +
-    '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + t.pages + ' pages</div></div><div class="price">' + eur(t.price) + '</div></div>' +
-    '<div class="acts"><a class="btn btn-primary" href="/template-007"><span class="fill"></span>View design<span class="arr"></span></a><a class="btn btn-ghost-dark" href="/template-007#live"><span class="fill"></span>Live demo<span class="arr"></span></a></div>' +
+    '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + pg(t.pages) + '</div></div><div class="price">' + eur(t.price) + '</div></div>' +
+    '<div class="acts">' + (demo ? '<a class="btn btn-primary" href="' + hv + '"' + tg + '><span class="fill"></span>Live demo<span class="arr"></span></a>' : '<a class="btn btn-primary" href="/template-007"><span class="fill"></span>View design<span class="arr"></span></a><a class="btn btn-ghost-dark" href="/template-007#live"><span class="fill"></span>Live demo<span class="arr"></span></a>') + '</div>' +
     '<div class="live"><i class="blink"></i><span>' + live + '</span></div></article>';
 }
 var grid = q('#grid');
