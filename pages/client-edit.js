@@ -1,4 +1,9 @@
 /* The Client Edit product page. Every lookup is null-checked, so a missing element can never stop the rest. */
+/* Tracking map (documentation only, nothing is sent from this file and no pixel is installed):
+   ViewContent      once on page load (fire from the pixel base code, never from a click)
+   AddToCart        not used (single item, no cart)
+   InitiateCheckout click on [data-checkout="client-edit"] (data-track="initiate_checkout")
+   Purchase         only on the order confirmation page, once per order id */
 (function(){
   'use strict';
   var $ = function(s, r){ return (r || document).querySelector(s); };
@@ -24,7 +29,7 @@
     if (CHECKOUT_URL) { a.setAttribute('href', CHECKOUT_URL); }
   });
 
-  /* Sticky mobile bar: shown after the hero, hidden again at the price and final call */
+  /* Sticky mobile bar: shown after the hero, hidden again at the price, the final call and the footer */
   var bar = $('.ce-sticky');
   var hero = $('.ce-hero');
   if (bar && hero && 'IntersectionObserver' in window) {
@@ -33,9 +38,9 @@
     new IntersectionObserver(function(es){ heroOut = !es[0].isIntersecting; apply(); }).observe(hero);
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ e.target.__in = e.isIntersecting; });
-      ctaIn = $$('#license, .ce-final').some(function(t){ return t.__in; });
+      ctaIn = $$('#license, .ce-final, #footer').some(function(t){ return t.__in; });
       apply();
     });
-    $$('#license, .ce-final').forEach(function(t){ io.observe(t); });
+    $$('#license, .ce-final, #footer').forEach(function(t){ io.observe(t); });
   }
 })();
