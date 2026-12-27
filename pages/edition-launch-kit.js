@@ -25,7 +25,7 @@ const {RM,$,$$} = JDC;
 $$('.meter').forEach(m => JDC.onView(m, () => m.classList.add('in'), {threshold:.1}));
 $$('#kitFaq details').forEach(d => JDC.details(d));
 /* hold to reserve: your copy leaves the row */
-JDC.hold($('#hold'), $('#after'), () => { $('#ekLeft').textContent = 5; $('#ekMeter').children[4].classList.add('sold'); });
+JDC.hold($('#hold'), $('#after'), () => { $('#ekLeft').textContent = 49; $('#ekMeter').children[0].classList.add('sold'); });
 // every item gets a dotted outline of its own place; the items wait off to the side
 const flat = $('#flat'), items = $$('#flat .itm:not(.ghost)');
 const mob = () => innerWidth <= 760;
