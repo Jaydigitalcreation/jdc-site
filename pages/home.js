@@ -335,14 +335,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) retu
 $$('.reveal,#studioImg').forEach((el,i)=>{ el.style.transitionDelay=(el.matches('.cgrid .card')?([...el.parentNode.children].indexOf(el)%3)*140:(i%4)*110)+'ms'; io.observe(el); });
 function count(el){ const to=+el.dataset.count, t0=performance.now(); (function f(n){ const k=Math.min(1,(n-t0)/1800); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); }
 
-/* ---------------- Compare: row highlight ---------------- */
-{ const cells=$$('.table .cell');
-  cells.forEach(c=>{ const row=c.style.gridRow; c.style.transitionDelay=(parseInt(row)*90)+'ms';
-    c.addEventListener('pointerenter',()=>{ if(row==='1') return; cells.forEach(o=>{ o.style.transitionDelay='0ms'; o.classList.toggle('hl',o.style.gridRow===row); }); });
-  });
-  $('.table').addEventListener('pointerleave',()=>cells.forEach(o=>o.classList.remove('hl'))); }
-
-
 document.querySelectorAll('.nav a.u').forEach(a=>a.dataset.t=a.textContent.trim());
 /* ---------------- Footer certificate: a glass slab that tilts in 3D ---------------- */
 { const st=$('.cert-stage'), ce=st.querySelector('.cert'), coarse=matchMedia('(hover:none),(pointer:coarse)').matches;
@@ -395,21 +387,6 @@ document.querySelectorAll('.nav a.u').forEach(a=>a.dataset.t=a.textContent.trim(
     requestAnimationFrame(loop);
   })();
 }
-
-/* ---------------- Testimonials: flowing slider ---------------- */
-{ const sl=$$('.ts-slide'), bars=$$('#tsBar i'); let cur=0, timer;
-  const go=(n,dir=1)=>{ const prev=sl[cur]; cur=(n+sl.length)%sl.length;
-    sl.forEach(s=>s.classList.remove('prev')); prev.classList.remove('on'); if(dir>0) prev.classList.add('prev');
-    sl[cur].classList.remove('prev'); sl[cur].classList.add('on');
-    bars.forEach((b,i)=>{ b.classList.remove('on'); void b.offsetWidth; if(i===cur) b.classList.add('on'); });
-    clearTimeout(timer); timer=setTimeout(()=>go(cur+1),7000); };
-  $('#tsNext').addEventListener('click',()=>go(cur+1,1)); $('#tsPrev').addEventListener('click',()=>go(cur-1,-1));
-  timer=setTimeout(()=>go(1),7000);
-  // swipe with a finger
-  const st=$('#tsStage'); let sx=null, sy=0;
-  st.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
-  st.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) go(dx<0?cur+1:cur-1, dx<0?1:-1); },{passive:true}); }
 
 /* ---------------- Mobile menu ---------------- */
 { const mm=$('#mmenu'), bt=$('#burger');
