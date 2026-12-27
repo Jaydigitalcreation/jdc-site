@@ -13,3 +13,8 @@
   .nz-pair{grid-template-columns:1fr;max-width:420px}
   .nz-pair figure:last-child{width:62%;margin-left:auto;margin-right:auto}
 }
+
+/* Narrow screens: price block must not be wider than the screen */
+.ce-deal,.ce-deal>*{min-width:0}
+.ce-price{max-width:100%}
+.ce-price *{overflow-wrap:anywhere}
