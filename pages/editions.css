@@ -67,3 +67,4 @@
 .ed{max-width:100%;grid-template-columns:minmax(0,1fr)}
 @media (min-width:768px) and (max-width:991px){.ed{grid-template-columns:170px minmax(0,1fr)}}
 @media (min-width:992px){.ed{grid-template-columns:200px minmax(0,1fr) minmax(0,1.05fr)}}
+@media (max-width:767px){.facts dd{font-size:26px;white-space:normal;text-align:center}}

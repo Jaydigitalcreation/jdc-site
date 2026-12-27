@@ -17,4 +17,4 @@
 /* Narrow screens: price block must not be wider than the screen */
 .ce-deal,.ce-deal>*{min-width:0}
 .ce-price{max-width:100%}
-.ce-price *{overflow-wrap:anywhere}
+@media (max-width:767px){.ce-price{padding-left:20px;padding-right:20px}.ce-amt{font-size:clamp(52px,15vw,84px);white-space:nowrap;gap:10px}.ce-amt small{font-size:12px;letter-spacing:.14em}}
