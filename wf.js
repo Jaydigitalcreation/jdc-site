@@ -37,7 +37,7 @@ document.querySelectorAll('span[data-wftag]').forEach(function(sp){ var e = docu
 /* announce: the per-page first line is a prop-bound block in Webflow; site.js and site.css expect a span */
 document.querySelectorAll('.announce > div').forEach(function(d){ var s = document.createElement('span'); s.className = d.className; s.textContent = d.textContent; d.replaceWith(s); });
 /* active page in the nav (sub pages light up their parent, as in the prototype) */
-var cur = {'/edition-launch-kit': '/editions', '/template-007': '/collection', '/archive': '/collection'}[p] || p;
+var cur = {'/edition-client-edit': '/editions', '/template-007': '/collection', '/archive': '/collection'}[p] || p;
 document.querySelectorAll('.nav a.u').forEach(function(a){ if (a.getAttribute('href') === cur) a.classList.add('cur'); });
 document.querySelectorAll('.mm-links a').forEach(function(a){ if (a.getAttribute('href') === p) a.classList.add('cur'); });
 })();
