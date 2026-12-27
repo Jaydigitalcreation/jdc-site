@@ -16,6 +16,7 @@ var DEMO = {nouay: 'https://no-1-nouay-ugc.webflow.io/'};
 var OPT = {c980c8e3d80083cc0e9a6b9c0d6dfba2: 'beauty', '6d234704a23aab274bf3f165e35f4fdc': 'wellness', '963d93d2cde13a2246e5dd8b5e4bcf84': 'creators'};
 var CATS = ['beauty', 'wellness', 'creators'];
 var LABEL = {beauty: 'Beauty', wellness: 'Wellness', creators: 'Creators'};
+var TAG = {creators: 'Portfolio-ready'};   /* second line on the back of a card */
 
 function read(el){
   var d = el.dataset, im = q('img', el), cat = String(d.cat || '').trim();
@@ -43,9 +44,12 @@ function tile(t){
     '<div class="live claimed"><i class="blink"></i><span>Claimed. This piece now belongs to its owner.</span></div></article>';
   var live = esc(t.live).replace(/^Live:/, '<b>Live:</b>');
   var demo = DEMO[t.slug], hv = demo ? demo : '/template-007', tg = demo ? ' target="_blank" rel="noopener"' : '';
-  return '<article data-n="' + t.n + '" data-price="' + t.price + '" class="tile" data-cat="' + t.cat + '" data-cursor="view"><a class="cover" href="' + hv + '"' + tg + ' aria-label="View ' + esc(t.name) + '"></a>' +
-    '<div class="ph"><img src="' + esc(t.img) + '" alt="' + esc(t.name) + '"' + (t.pos ? ' style="object-position:' + esc(t.pos) + '"' : '') + '><span class="bignum d">' + no + '</span></div>' +
-    '<div class="row"><div><h3 class="name">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + pg(t.pages) + '</div></div><div class="price">' + eur(t.price) + '</div></div>' +
+  /* the same card as on the homepage: the photo with the outline number, turning over to the category with the moving sand */
+  var small = pg(t.pages) + (TAG[t.cat] ? ' | ' + TAG[t.cat] : '');
+  return '<article data-n="' + t.n + '" data-price="' + t.price + '" class="card reveal" data-cat="' + t.cat + '" data-cursor="view">' +
+    '<div class="media"><div class="flip"><div class="face front"><img src="' + esc(t.img) + '" alt="' + esc(t.name) + '" loading="lazy"' + (t.pos ? ' style="object-position:' + esc(t.pos) + '"' : '') + '><span class="bignum d">' + no + '</span></div>' +
+    '<div class="face back"><canvas class="pf"></canvas><span class="bignum d">' + no + '</span><span class="cat">' + (LABEL[t.cat] || '') + '<small>' + esc(small) + '</small></span></div></div></div>' +
+    '<div class="info"><div><h3 class="name d">' + name + '</h3><div class="meta"><b>N\u00ba ' + no + '</b> | ' + esc(t.kind) + ' | ' + pg(t.pages) + '</div></div><div class="price">' + eur(t.price) + '</div></div>' +
     '<div class="acts">' + (demo ? '<a class="btn btn-primary" href="' + hv + '"' + tg + '><span class="fill"></span>Live demo<span class="arr"></span></a>' : '<a class="btn btn-primary" href="/template-007"><span class="fill"></span>View design<span class="arr"></span></a><a class="btn btn-ghost-dark" href="/template-007#live"><span class="fill"></span>Live demo<span class="arr"></span></a>') + '</div>' +
     '<div class="live"><i class="blink"></i><span>' + live + '</span></div></article>';
 }

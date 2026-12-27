@@ -2,15 +2,15 @@
 
 /* Signature: sand that moves house. Choose a filter and the grains of the tiles that leave
    drift over to the tiles that stay, while those slide slowly into their new places. */
-const {RM,$,$$} = JDC;
-const grid = $('#grid'), tiles = $$('#grid .tile'), btns = $$('.c-bar .filters button'), countEl = $('#count');
+const {RM,$,$$,fine,lerp,mouse} = JDC;
+const grid = $('#grid'), tiles = $$('#grid .tile, #grid .card'), btns = $$('.c-bar .filters button'), countEl = $('#count');
 const mob = innerWidth < 760;
 let busy = false, cur = 'all';
 const cv = document.createElement('canvas'); cv.className = 'migrate'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
 const cx = cv.getContext('2d'), dp = Math.min(devicePixelRatio,2);
 const COLS = ['139,94,60','139,94,60','176,134,96','196,154,120','214,190,160','59,74,92'];
 const rnd = (a,b) => a+Math.random()*(b-a);
-const phRect = t => { const r = t.querySelector('.ph').getBoundingClientRect(); return {x:r.left+scrollX, y:r.top+scrollY, w:r.width, h:r.height}; };
+const phRect = t => { const r = t.querySelector('.ph, .media').getBoundingClientRect(); return {x:r.left+scrollX, y:r.top+scrollY, w:r.width, h:r.height}; };
 const inRect = r => ({x:r.x+rnd(.06,.94)*r.w, y:r.y+rnd(.06,.94)*r.h});
 const eio = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 
@@ -89,6 +89,42 @@ btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.f, b)));
       await wait(at - now); pl.classList.add('go'); no.classList.add('go');
       await wait(4400*.265); ph.classList.add('hit'); await wait(1500); pl.classList.add('done');
     }, {threshold:.55});
+  });
+}
+
+/* Cards: the same turn and the same sand on the back as on the homepage (hover with a mouse, a finger resting on it on touch) */
+function sandField(host,cv,count,touchMode){
+  const x=cv.getContext('2d'), dp2=Math.min(devicePixelRatio,2); let W=0,H=0,on=0,target=0,raf=0;
+  const G=Array.from({length:count},()=>({hx:Math.random(),hy:Math.random(),ox:0,oy:0,vx:0,vy:0,s:Math.random()*1.5+.6,ph:Math.random()*6.28,c:Math.random()<.2?'196,154,120':(Math.random()<.1?'154,163,173':'242,238,231'),a:.35+Math.random()*.6}));
+  function frame(){
+    if(cv.clientWidth!==W||cv.clientHeight!==H){ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dp2; cv.height=H*dp2; }
+    on=lerp(on,target,.06);
+    x.setTransform(dp2,0,0,dp2,0,0); x.clearRect(0,0,W,H);
+    const r=cv.getBoundingClientRect(), pt=touchMode?(host._pt||{x:-9999,y:-9999}):mouse, mx=pt.x-r.left, my=pt.y-r.top, t=performance.now()/1000;
+    for(const g of G){
+      const bx=g.hx*W+Math.sin(t*.4+g.ph)*6, by=g.hy*H+Math.cos(t*.35+g.ph)*6;
+      const px=bx+g.ox, py=by+g.oy, dx=px-mx, dy=py-my, d=Math.hypot(dx,dy)||1;
+      if(d<120){ const f=(1-d/120)*2.2; g.vx+=dx/d*f; g.vy+=dy/d*f; }
+      g.vx+=-g.ox*.006; g.vy+=-g.oy*.006; g.vx*=.9; g.vy*=.9; g.ox+=g.vx; g.oy+=g.vy;
+      x.fillStyle=`rgba(${g.c},${g.a*on})`; x.fillRect(px,py,g.s,g.s);
+    }
+    if(on>.01||target) raf=requestAnimationFrame(frame); else { raf=0; x.clearRect(0,0,W,H); }
+  }
+  if(touchMode){ host._sand=v=>{ if(RM) return; target=v?1:0; if(v&&!raf) raf=requestAnimationFrame(frame); }; return; }
+  host.addEventListener('pointerenter',()=>{ if(RM) return; target=1; if(!raf) raf=requestAnimationFrame(frame); });
+  host.addEventListener('pointerleave',()=>{ target=0; });
+}
+{ const touchMode = !fine && matchMedia('(hover:none),(pointer:coarse)').matches;
+  $$('#grid .card').forEach(el => {
+    const m = el.querySelector('.media'), pf = m && m.querySelector('.back .pf'); if(!m || !pf) return;
+    if(fine || touchMode) sandField(m, pf, touchMode ? 260 : 420, touchMode);
+    if(!touchMode) return;
+    const at = e => { const t = e.touches[0]; if(t) m._pt = {x:t.clientX, y:t.clientY}; };
+    const up = () => { el.classList.remove('flipped'); m._pt = null; m._sand && m._sand(false); };
+    m.addEventListener('touchstart', e => { at(e); el.classList.add('flipped'); m._sand && m._sand(true); }, {passive:true});
+    m.addEventListener('touchmove', at, {passive:true});
+    m.addEventListener('touchend', up, {passive:true}); m.addEventListener('touchcancel', up, {passive:true});
+    m.addEventListener('contextmenu', e => e.preventDefault());
   });
 }
 
