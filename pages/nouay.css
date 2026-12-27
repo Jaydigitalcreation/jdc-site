@@ -1,0 +1,15 @@
+/* The Nouay product page. Builds on client-edit.css (the .ce-* layout) and the shared tokens from site.css. */
+.ce-hero .live{margin-top:30px;background:rgba(242,238,231,.08);border-color:rgba(242,238,231,.16);color:var(--linen)}
+.nz-note{max-width:640px;margin:26px auto 0;text-align:center;font-size:14.5px;line-height:1.6;opacity:.78}
+.nz-demo-cta{display:flex;justify-content:center;margin-top:34px}
+.nz-pair{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.55fr);gap:28px;align-items:end;max-width:1100px;margin:clamp(40px,4vw,64px) auto 0}
+.nz-pair figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -45px rgba(18,27,43,.5),0 0 0 1px rgba(18,27,43,.08)}
+.nz-pair img{display:block;width:100%;height:auto}
+.nz-own{max-width:760px;margin:clamp(48px,5vw,72px) auto 0;padding-top:28px;border-top:1px solid rgba(18,27,43,.2)}
+.nz-own h3{font-weight:300;font-size:clamp(26px,2.3vw,32px);line-height:1.12}
+.nz-own p{margin-top:12px;font-size:16.5px;opacity:.82}
+.nz-own a{color:var(--tobacco);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){
+  .nz-pair{grid-template-columns:1fr;max-width:420px}
+  .nz-pair figure:last-child{width:62%;margin-left:auto;margin-right:auto}
+}
