@@ -61,7 +61,7 @@ letter.addEventListener('submit', async e => {
     await wait(900); stage.classList.add('sealed');
     await wait(900);
     const ok = await sent;
-    cap.innerHTML = ok ? '<b>Thank you, your letter is on its way.</b><p>We read every letter ourselves and reply personally within a day.</p><div class="again"><button class="mini" type="button" id="again">Write another letter</button></div>' : '<b>Your letter did not get through.</b><p>Please try again, or write to us at jaydigitalcreation@gmail.com.</p><div class="again"><button class="mini" type="button" id="again">Try again</button></div>';
+    cap.innerHTML = ok ? '<b>Thank you, your letter is on its way.</b><p>We read every letter ourselves and reply personally.</p><div class="again"><button class="mini" type="button" id="again">Write another letter</button></div>' : '<b>Your letter did not get through.</b><p>Please try again, or write to us at jaydigitalcreation@gmail.com.</p><div class="again"><button class="mini" type="button" id="again">Try again</button></div>';
     cap.style.opacity = 1;
     $('#again').addEventListener('click', reset);
   };

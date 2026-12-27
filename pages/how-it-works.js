@@ -1,15 +1,15 @@
 {
 
-/* Signature: a day of 24 hours. Scrolling moves the sun across the arc from 09:00 to 18:00
-   and the clock counts along; the background of the page follows the day. */
+/* Signature: three steps along an arc. Scrolling moves the sun across it, the step label follows,
+   and the background of the page follows the light. There are no clock times: no launch time is promised. */
 const {RM,$,$$,lerp} = JDC;
 const days = $$('.day'), sun = $('#sun'), lit = $('#lit'), clk = $('#clock'), part = $('#part'), lbls = $$('.dial .lbl');
 const mini = $('#mini'), miniSun = $('#miniSun'), miniT = $('#miniT'), miniP = $('#miniP'), hero = $('.dial-hero'), foot = $('#letter') || $('#footer');
 const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
 const cols = days.map(d => hex(d.dataset.bg));
 let pk = 0, last = '', ink = '';
-const fmt = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
-const partOf = m => m < 12*60 ? 'Morning' : m < 17*60 ? 'Afternoon' : 'Evening';
+const STEPS = ['Choose', 'Make it yours', 'Own it'];
+const stepOf = k => k < .34 ? 0 : k < .67 ? 1 : 2;
 (function loop(){
   const probe = scrollY + innerHeight*.55;
   const cs = days.map(d => d.offsetTop + d.offsetHeight/2);
@@ -30,9 +30,9 @@ const partOf = m => m < 12*60 ? 'Morning' : m < 17*60 ? 'Afternoon' : 'Evening';
   const a = Math.PI*pk, x = 490-470*Math.cos(a), y = 490-470*Math.sin(a);
   sun.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   lit.setAttribute('d', pk > .001 ? `M20 490A470 470 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}` : 'M20 490');
-  const mins = 9*60 + pk*9*60, t = fmt(mins), pp = partOf(mins);
+  const si = stepOf(pk), t = 'Step ' + (si+1), pp = STEPS[si];
   if(clk.textContent !== t){ clk.textContent = t; miniT.textContent = t; }
-  if(miniP.textContent !== pp){ part.textContent = 'Amsterdam | '+pp; miniP.textContent = pp; }
+  if(miniP.textContent !== pp){ part.textContent = t; miniP.textContent = pp; }
   lbls.forEach(l => l.classList.toggle('dim', pk+.02 < +l.dataset.at));
   miniSun.setAttribute('cx', (20-18*Math.cos(a)).toFixed(2)); miniSun.setAttribute('cy', (21-18*Math.sin(a)).toFixed(2));
   const hb = hero.getBoundingClientRect().bottom, ft = foot.getBoundingClientRect().top;

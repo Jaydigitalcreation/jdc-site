@@ -109,3 +109,6 @@
   .ce-sticky span{font-size:13px;opacity:.8}
 }
 @media (prefers-reduced-motion:reduce){.ce-sticky{transition:none}}
+
+/* live activity line inside the dark hero */
+.ce-hero .live{margin-top:30px;background:rgba(242,238,231,.08);border-color:rgba(242,238,231,.16);color:var(--linen)}
