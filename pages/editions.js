@@ -25,6 +25,9 @@ $$('.deck').forEach(d => {
     c.innerHTML = `<i class="gl"></i><span class="mk" role="img" aria-label="JDC"></span><span class="no"><small>Nº</small>${pad(n)}</span><span class="of">of ${total}</span><span class="nm">${d.dataset.name}</span>`;
     stk.appendChild(c); cards.push({el:c, n});
   }
+  /* the thickness of a stack is the same whatever the edition size, so every stack looks equally big
+     and never reaches over the text next to it */
+  const DEPTH = 40, zs = DEPTH/Math.max(1, total-1);
   let fan = false;
   const lay = () => {   // place the copies still in the stack; the fan stays inside the block
     const rest = cards.filter(c => !c.gone), k = rest.length, step = Math.min(7, 34/Math.max(1,k-1)), turn = Math.min(4, 20/Math.max(1,k-1));
@@ -33,11 +36,11 @@ $$('.deck').forEach(d => {
       c.el.classList.toggle('top', fromTop === 0);
       c.el.style.setProperty('--sh', (1 - Math.min(fromTop, 8)*.012).toFixed(3));   // copies lower down sit a touch in shadow
       c.el.style.transform = fan
-        ? `translate3d(${spread*step}px,${-Math.abs(spread)*1.2}px,${i*4.6 + 6}px) rotateZ(${spread*turn}deg)`
-        : `translate3d(0,0,${i*4.6}px)`;
+        ? `translate3d(${spread*step}px,${-Math.abs(spread)*1.2}px,${i*zs + 6}px) rotateZ(${spread*turn}deg)`
+        : `translate3d(0,0,${i*zs}px)`;
     });
   };
-  const lift = c => { c.gone = true; c.el.style.transform = `translate3d(90px,-110px,${cards.length*4.6 + 120}px) rotateZ(14deg) rotateX(-28deg) rotateY(-18deg)`; c.el.classList.add('gone'); setTimeout(() => c.el.remove(), 1200); };
+  const lift = c => { c.gone = true; c.el.style.transform = `translate3d(34px,-64px,${DEPTH + 50}px) rotateZ(9deg) rotateX(-20deg) rotateY(-12deg)`; c.el.classList.add('gone'); setTimeout(() => c.el.remove(), 1200); };
   if(RM){ cards.filter(c => c.n <= sold).forEach(c => { c.gone = true; c.el.remove(); }); big.textContent = left; lay(); }
   else {
     big.textContent = total; lay();
