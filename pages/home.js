@@ -1,7 +1,3 @@
-/* <body class="locked"> in the prototype: Webflow cannot give the body a class */
-document.body.classList.add('locked');
-/* hero typer (inline in the prototype hero) */
-(function(){var c=document.querySelector('.hero h1 .cap');c.innerHTML=c.textContent.split(' ').map(function(w){return '<span class="w" aria-hidden="true">'+w.split('').map(function(l){return '<span class="ch">'+l+'</span>'}).join('')+'</span>'}).join('<span class="ch" aria-hidden="true"> </span>')+'<span class="caret" aria-hidden="true"></span>'})()
 
 {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,156 +31,9 @@ $$('.btn').forEach(b=>{
   b.addEventListener('pointerenter',e=>{ const f=b.querySelector('.fill'), r=b.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; f.style.left=x+'px'; f.style.top=y+'px'; /* big enough to reach the farthest corner */ f.style.setProperty('--fd',Math.ceil(2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+8)+'px'); });
 });
 
-/* ---------------- Entry: loader, swiper, particle morph ---------------- */
-const entry=$('#entry'), knob=$('#knob'), swiper=$('#swiper'), fillEl=swiper.querySelector('.sfill'), stext=swiper.querySelector('.stext');
-let loaded=0;
-const lt=setInterval(()=>{ loaded=Math.min(100,loaded+Math.ceil(Math.random()*9)); $('#entry .progress').style.width=loaded+'%'; $('#pct').textContent='Loading | '+loaded+'%'; if(loaded>=100){clearInterval(lt); $('#pct').style.transition='opacity 1.2s'; $('#pct').style.opacity='0';} },90);
-let dragging=false, startX=0, pos=0, target=0, raf=0, done=false;
-const maxX=()=>swiper.clientWidth-knob.offsetWidth-12;
-const FILL0=72;
-function setPos(x){ pos=Math.max(0,Math.min(maxX(),x)); const k=maxX()||1; knob.style.transform=`translate3d(${pos}px,0,0)`; fillEl.style.transform=`translate3d(${pos+FILL0-swiper.clientWidth}px,0,0)`; stext.style.opacity=Math.max(0,1-pos/k*1.2); swiper.setAttribute('aria-valuenow',Math.round(pos/k*100)); }
-/* the knob glides after the finger instead of jumping to it */
-let lastT=0;
-function follow(now){
-  const dt=Math.min(64,now-(lastT||now)); lastT=now; const k=1-Math.pow(0.8,dt/16.67);
-  pos+=(target-pos)*k; if(Math.abs(target-pos)<0.25) pos=target;
-  setPos(pos);
-  if(dragging||pos!==target) raf=requestAnimationFrame(follow); else { raf=0; lastT=0; }
-}
-let downX=0, moved=0;
-swiper.addEventListener('pointerdown',e=>{ if(done) return; e.preventDefault(); try{ swiper.setPointerCapture(e.pointerId); }catch(_){} dragging=true; moved=0; downX=e.clientX; startX=e.clientX-pos; target=pos; knob.style.transition=fillEl.style.transition='none'; knob.classList.add('drag'); if(!raf) raf=requestAnimationFrame(follow); });
-addEventListener('pointermove',e=>{ if(!dragging) return; moved=Math.max(moved,Math.abs(e.clientX-downX)); target=Math.max(0,Math.min(maxX(),e.clientX-startX)); },{passive:true});
-function release(){ if(!dragging) return; dragging=false; cancelAnimationFrame(raf); raf=0; lastT=0; const intent=target; if(moved<6 || intent>maxX()*0.5) complete(); else springBack(); }
-addEventListener('pointerup',release);
-addEventListener('pointercancel',()=>{ if(dragging){ dragging=false; cancelAnimationFrame(raf); raf=0; springBack(); } });
-const GLIDE='transform .9s cubic-bezier(.22,.61,.36,1)';
-function springBack(){ knob.style.transition=fillEl.style.transition=GLIDE; setPos(0); stext.style.opacity=1; knob.classList.remove('drag'); setTimeout(()=>{knob.style.transition=fillEl.style.transition='';},920); }
-swiper.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key==='ArrowRight') complete(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Enter' && !entry.classList.contains('gone') && document.activeElement.tagName!=='INPUT') complete(); });
-function unlock(){ document.body.classList.remove('locked'); if(lenis) lenis.start(); heroIntro(); }
-/* hero intro: the first line types itself letter by letter; when it is written it simply stays.
-   Then "Owned by one." fades in, then the text, the buttons and the rest, one after the other. */
-function heroIntro(){
-  if(heroIntro.ran) return; heroIntro.ran = 1;
-  const root = document.documentElement, cap = document.querySelector('.hero h1 .cap');
-  const caret = cap && cap.querySelector('.caret');
-  if(!root.classList.contains('hi-wait') || !caret){ root.classList.remove('hi-wait'); if(caret) caret.remove(); return; }
-  const chs = [...cap.querySelectorAll('.ch')], items = [...document.querySelectorAll('.hero .hi')];
-  let i = 0;
-  const type = () => {
-    if(i < chs.length){ const c = chs[i++]; c.classList.add('on'); c.after(caret); setTimeout(type, c.textContent === ' ' ? 60 : 70 + Math.random()*60); return; }
-    setTimeout(() => { caret.classList.add('off');
-      items.forEach((el, k) => setTimeout(() => el.classList.add('in'), k ? 900 + (k-1)*320 : 0));
-      setTimeout(() => { root.classList.remove('hi-wait'); caret.remove(); }, 900 + items.length*320 + 1600);
-    }, 700);
-  };
-  setTimeout(type, 500);
-}
-if(lenis) lenis.stop();
-function complete(){
-  if(done) return; done=true;
-  knob.style.transition=fillEl.style.transition=GLIDE;
-  setPos(maxX()); stext.style.opacity=0;
-  morph(()=>setTimeout(poof,450));
-}
-function morph(onDone){
-  const title=$('#entryTitle');
-  if(RM){ title.innerHTML='Welcome <em>inside.</em>'; return onDone(); }
-  const cv=$('#morph'), ctx=cv.getContext('2d'), dpr=Math.min(devicePixelRatio,2);
-  const W=entry.clientWidth, H=entry.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-  const r=title.getBoundingClientRect(), er=entry.getBoundingClientRect();
-  const cx=r.left-er.left+r.width/2, cy=r.top-er.top+r.height/2;
-  const fs=parseFloat(getComputedStyle(title).fontSize);
-  const segA=[{t:'Enter our ',it:false},{t:'collection',it:true}], segB=[{t:'Welcome ',it:false},{t:'inside.',it:true}];
-  function sample(segs){
-    const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
-    let size=fs; const font=(s,it)=>`${it?'italic ':''}300 ${s}px Fraunces`;
-    const measure=()=>segs.reduce((a,s)=>{x.font=font(size,s.it); s.w=x.measureText(s.t).width; return a+s.w;},0);
-    let total=measure(); if(total>W*.92){ size*=W*.92/total; total=measure(); }
-    x.fillStyle='#fff'; x.textBaseline='middle'; let px=cx-total/2;
-    segs.forEach(s=>{ x.font=font(size,s.it); x.fillText(s.t,px,cy); px+=s.w; });
-    const d=x.getImageData(0,0,W,H).data, pts=[], gap=W<700?2:3;
-    for(let y=0;y<H;y+=gap) for(let xx=0;xx<W;xx+=gap) if(d[(y*W+xx)*4+3]>140) pts.push([xx,y]);
-    return pts;
-  }
-  const A=sample(segA), B=sample(segB);
-  const n=Math.max(A.length,B.length), P=[];
-  for(let i=0;i<n;i++){
-    const a=A[i%A.length], b=B[Math.floor(i*B.length/n)];
-    const ang=Math.random()*Math.PI*2, dist=60+Math.random()*240;
-    P.push({ax:a[0],ay:a[1],mx:a[0]+Math.cos(ang)*dist,my:a[1]+Math.sin(ang)*dist*0.6-60*Math.random(),bx:b[0],by:b[1],d:Math.random()*180,c:Math.random()<.13?'139,94,60':'242,238,231',s:Math.random()*1.2+0.9});
-  }
-  title.classList.add('hide');
-  const T1=650, T2=850, END=T1+180+T2, start=performance.now();
-  const eo=t=>1-Math.pow(1-t,3), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  let swapped=false;
-  (function frame(now){
-    const t=now-start; ctx.clearRect(0,0,W,H);
-    const reveal=Math.max(0,Math.min(1,(t-(T1+T2*.45))/(END-(T1+T2*.45))));
-    if(!swapped && t>T1){ swapped=true; title.innerHTML='Welcome <em>inside.</em>'; title.style.animation='none'; title.style.opacity=0; title.classList.remove('hide'); }
-    if(swapped) title.style.opacity=eo(reveal);
-    for(const p of P){
-      let x,y,a=1;
-      if(t<T1+p.d){ const k=eo(Math.min(1,t/(T1+p.d))); x=p.ax+(p.mx-p.ax)*k; y=p.ay+(p.my-p.ay)*k; a=1-k*0.5; }
-      else { const k=eio(Math.min(1,(t-T1-p.d)/T2)); x=p.mx+(p.bx-p.mx)*k; y=p.my+(p.by-p.my)*k; a=(0.5+k*0.5)*(1-reveal); }
-      if(a<=0.01) continue;
-      ctx.fillStyle=`rgba(${p.c},${a})`; ctx.fillRect(x,y,p.s,p.s);
-    }
-    if(t<END) requestAnimationFrame(frame);
-    else { title.style.opacity=1; ctx.clearRect(0,0,W,H); onDone(); }
-  })(start);
-}
-/* the poof: everything bursts from the centre and the page opens underneath */
-function poof(){
-  if(RM){ entry.classList.add('gone'); unlock(); return; }
-  const W=innerWidth, H=innerHeight, dpr=Math.min(devicePixelRatio,2), cx=W/2, cy=H/2, R=Math.hypot(W,H)/2;
-  const cv=document.createElement('canvas'); cv.id='dissolve'; document.body.appendChild(cv);
-  cv.width=W*dpr; cv.height=H*dpr; const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-  const off=document.createElement('canvas'); off.width=W; off.height=H; const o=off.getContext('2d');
-  o.fillStyle='#fff'; o.textBaseline='middle';
-  const t=$('#entryTitle'), tr=t.getBoundingClientRect(), fs=getComputedStyle(t).fontSize;
-  o.textAlign='left'; const nodes=[...t.childNodes]; const fnt=nd=>`${nd.nodeName==='EM'?'italic ':''}300 ${fs} Fraunces`;
-  let px=tr.left+tr.width/2-nodes.reduce((w,nd)=>{o.font=fnt(nd); return w+o.measureText(nd.textContent).width;},0)/2;
-  nodes.forEach(nd=>{ const it=nd.nodeName==='EM'; o.font=`${it?'italic ':''}300 ${fs} Fraunces`; o.fillText(nd.textContent,px,tr.top+tr.height/2); px+=o.measureText(nd.textContent).width; });
-  o.textAlign='center';
-  [$('.entry-sub')].forEach(el=>{ const r=el.getBoundingClientRect(), cs=getComputedStyle(el); o.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; o.fillText(el.textContent,r.left+r.width/2,r.top+r.height/2); });
-  const sw=swiper.getBoundingClientRect(); o.strokeStyle='#fff'; o.lineWidth=1.5; o.beginPath(); o.roundRect(sw.left,sw.top,sw.width,sw.height,sw.height/2); o.stroke();
-  const P=[], gap=W<700?2:3;
-  const mk=(x,y,b)=>{ let dx=x-cx, dy=y-cy, d=Math.hypot(dx,dy)||1; const sp=(2.5+Math.random()*5.5)*(b>.8?1:1.3);
-    return {x,y,vx:dx/d*sp+(Math.random()-.5)*1.6,vy:dy/d*sp+(Math.random()-.5)*1.6,d:(d/R)*160*Math.random(),s:Math.random()*1.4+.7,b,c:Math.random()<.16?'186,130,86':'242,238,231'}; };
-  const grab=cx2=>{ const d=cx2.getImageData(0,0,W,H).data; for(let y=0;y<H;y+=gap) for(let x=0;x<W;x+=gap) if(d[(y*W+x)*4+3]>110) P.push(mk(x,y,1)); };
-  grab(o);
-  try{ const l=document.createElement('canvas'); l.width=W; l.height=H; const lc=l.getContext('2d'), li=$('#entry .logo'), lg=li.getBoundingClientRect(); lc.drawImage(li,lg.left,lg.top,lg.width,lg.height); grab(lc); }catch(e){}
-  // a firework core in the middle
-  for(let i=0;i<(W<700?700:1500);i++){ const a=Math.random()*6.283, rr=Math.random()*40; const p=mk(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,.9); p.vx*=1.6; p.vy*=1.6; p.d=Math.random()*80; P.push(p); }
-  $('.entry-inner').style.visibility='hidden';
-  // a see-through fade: the night turns transparent while the grains fly apart, so the page shows through
-  entry.style.transition='opacity 1.1s cubic-bezier(.4,0,.2,1), visibility 0s 1.1s'; requestAnimationFrame(()=>entry.classList.add('gone'));
-  const start=performance.now(), END=1900;
-  const eo=k=>1-Math.pow(1-k,3);
-  (function frame(now){
-    const t=now-start; ctx.clearRect(0,0,W,H);
-    for(const p of P){
-      const q=Math.max(0,t-p.d)/1000, e=1-Math.exp(-q*2.6);
-      const x=p.x+p.vx*e*110, y=p.y+p.vy*e*110+q*q*14;
-      const a=p.b*Math.max(0,1-(t-p.d)/(END-200));
-      if(a<=.01) continue;
-      ctx.fillStyle=`rgba(${p.c},${a})`; ctx.fillRect(x,y,p.s,p.s);
-    }
-    if(t<END) requestAnimationFrame(frame);
-    else cv.remove();
-  })(start);
-  setTimeout(unlock,300);
-}
-$('#replay').addEventListener('click',()=>{ location.href=location.pathname; });
-const fromSite=(()=>{try{const r=new URL(document.referrer);return r.origin===location.origin&&r.pathname!==location.pathname}catch(e){return false}})();
-if(params.has('skip')||fromSite){
-  /* arriving from another page: the entry stays as a quiet night curtain, then lifts once the page is ready */
-  done=true; entry.classList.add('curtain'); let lifted=0;
-  const lift=()=>{ if(lifted) return; lifted=1; if(RM) entry.style.transition='none'; entry.classList.add('gone'); unlock(); };
-  if(document.readyState==='complete') setTimeout(lift,80);
-  else { addEventListener('load',()=>setTimeout(lift,80),{once:true}); setTimeout(lift,1800); }
-}
+/* ---------------- No entry screen ----------------
+   The homepage is open from the first paint: content visible, scrolling and links work at once. */
+
 /* leaving: the night closes softly before the next page opens (same as the inner pages) */
 let leaving=false;
 function ptGo(href){
@@ -460,7 +309,6 @@ if(HERO_ROOM){ const cv=$('#dune'), c=cv.getContext('2d'), dp=Math.min(devicePix
     requestAnimationFrame(loop);
   })(last);
 }
-sky(entry,$('#estars'),$('#escene'),null,420,()=>!entry.classList.contains('gone'));
 
 /* ---------------- Announcement rotator ---------------- */
 { const s=$$('.announce span'); let i=0;
@@ -711,7 +559,7 @@ if(params.has('day')) wl.classList.add('is-day');
 
   /* motion */
   let t0=null, mx=0, my=0, tx=0, ty=0, inView=true, raf=0;
-  const started=()=>sc.classList.contains('in')||!d.documentElement.classList.contains('hi-wait');
+  const started=()=>sc.classList.contains('in')||true;
   function pose(rise,t){
     const sr=stage.getBoundingClientRect();
     const fy=Math.sin(t*1.15)*9, fry=Math.sin(t*.7)*3, frx=Math.sin(t*.9)*1.6, sp=rm?0:cl(-((sr.top+sr.height/2)-innerHeight/2)/innerHeight,-1,1);

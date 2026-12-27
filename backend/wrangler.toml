@@ -1,0 +1,12 @@
+name = "jdc-live"
+main = "live-activity-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://jdc-website.webflow.io,https://jaydigitalcreation.com,https://www.jaydigitalcreation.com"
+
+# Fill in after "wrangler d1 create jdc-live":
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "jdc-live"
+# database_id = "<id from wrangler>"

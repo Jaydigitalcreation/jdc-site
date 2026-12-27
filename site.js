@@ -1,6 +1,6 @@
 /* Subscribe to the private list (MailerLite). Resolves true when the address was accepted. */
 window.JDCSubscribe = window.JDCSubscribe || function(email, name){
-  if(performance.now() < 1200) return Promise.resolve(true); // too fast to be a person: pretend it worked, send nothing
+  if(performance.now() < 1200) return Promise.resolve(false); // too fast to be a person: send nothing and do not report success
   const b = new URLSearchParams(); b.set('fields[email]', email); if(name) b.set('fields[name]', name); b.set('ml-submit', '1'); b.set('anticsrf', 'true');
   return fetch('https://assets.mailerlite.com/jsonp/1286590/forms/207498188006884872/subscribe', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b})
     .then(r => r.json()).then(j => !!j.success).catch(() => false);
@@ -8,7 +8,7 @@ window.JDCSubscribe = window.JDCSubscribe || function(email, name){
 /* JDC V5 — shared runtime for the inner pages.
    Same motion language as the homepage (V4): Lenis, dot + ring cursor, rolling buttons,
    slow reveals, the starry hero, the sand stream in the footer and the full-screen menu. */
-if(!document.getElementById('entry')){
+if(!window.JDC_HOME){
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer:fine)').matches;
 const touchy = matchMedia('(pointer:coarse)').matches;
